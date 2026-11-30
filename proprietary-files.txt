@@ -842,8 +842,10 @@ vendor/lib64/libmtcloader.so
 # Wi-Fi / Connectivity (WMT)
 vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek
 vendor/bin/stp_dump3
-vendor/bin/wmt_launcher
-vendor/bin/wmt_loader
+# wmt_launcher: Motorola mt6765-common lineage-24.0 (TONGA S3RQS32.20-42-10-9-12), speaks the WMT detect ioctls of the 4.19 kernel
+vendor/bin/wmt_launcher|26dc0e82577c80f370111eea5aa70270207932b9
+# wmt_loader: Motorola mt6765-common lineage-24.0 (TONGA S3RQS32.20-42-10-9-12), speaks the WMT detect ioctls of the 4.19 kernel
+vendor/bin/wmt_loader|049810697f7023c40f59839049a4e108e288ff79
 vendor/etc/init/android.hardware.wifi@1.0-service-lazy-mediatek.rc
 vendor/etc/init/init.fmradio_drv.rc
 vendor/etc/init/init.wlan_drv.rc

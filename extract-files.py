@@ -63,6 +63,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libsysenv.so',
     ): blob_fixup()
         .add_needed('libshim_base.so'),
+    'vendor/etc/init/init.bt_drv.rc': blob_fixup()
+        # The 4.19 kernel names the modules after the chip
+        .regex_replace('bt_drv.ko', 'bt_drv_6765.ko'),
+    'vendor/etc/init/init.fmradio_drv.rc': blob_fixup()
+        .regex_replace('fmradio_drv.ko', 'fmradio_drv_mt6631.ko'),
     'vendor/etc/init/lbs_hidl_service.rc': blob_fixup()
         .regex_replace('\r\n', '\n'),
     (

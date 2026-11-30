@@ -618,6 +618,9 @@ on post-fs-data
 # -----------------------
 
 on boot
+    # Headset detection (module in the 4.19 kernel)
+    insmod /vendor/lib/modules/mt6357-accdet.ko
+
     write /proc/bootprof "INIT:boot"
 
     write /proc/sys/vm/dirty_writeback_centisecs 300
