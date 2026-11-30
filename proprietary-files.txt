@@ -389,7 +389,9 @@ vendor/firmware/gt1151_default_firmware2.img
 vendor/firmware/mt6631_fm_v1_coeff.bin
 vendor/firmware/mt6631_fm_v1_patch.bin
 vendor/firmware/soc1_0_patch_mcu_1_1_hdr.bin
-vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin
+# soc1_0_ram_bt_1_1_hdr.bin: from UMIDIGI_Note_90C_V1.0_20241219, as pinned by Motorola mt6765-common lineage-24.0;
+# the P firmware answers HCI Sniff Subrating with a Command Status, which aborts the Bluetooth stack on connect
+vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin|b3ee7d786b61456141dc5aea9ebfa3de1cd5e041
 vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin
 
