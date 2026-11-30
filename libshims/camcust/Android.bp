@@ -1,0 +1,28 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// A namespace of its own, so that only this module sees the camera blobs
+// of vendor/xiaomi/cereus that it links against.
+soong_namespace {
+    imports: [
+        "vendor/xiaomi/cereus",
+    ],
+}
+
+cc_library_shared {
+    name: "libcamcust_cereus",
+    srcs: [
+        "CamCustCereus.cpp",
+        "StaticMetadata.cpp",
+    ],
+    shared_libs: [
+        "libcameracustom",
+        "liblog",
+        "libmtkcam_metadata",
+    ],
+    compile_multilib: "64",
+    vendor: true,
+}

@@ -19,6 +19,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/xiaomi/cereus',
+    'device/xiaomi/cereus/libshims/camcust',
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
 ]
@@ -81,6 +82,10 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('libmedia_helper.so', 'libmedia_helper-v29.so')
         .remove_needed('android.hardware.bluetooth.a2dp@1.0.so'),
+    'vendor/lib64/libcam.halsensor.so': blob_fixup()
+        # The Realme sensor list knows only the Oplus pascal sensors; the
+        # shim puts the cereus ones in and exports their static metadata
+        .add_needed('libcamcust_cereus.so'),
     'vendor/lib64/libmtkcam_stdutils.so': blob_fixup()
         .add_needed('libshim_propertymap.so'),
     'vendor/lib64/libmtkcam_featurepolicy.so': blob_fixup()

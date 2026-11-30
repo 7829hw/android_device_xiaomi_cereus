@@ -227,7 +227,7 @@ vendor/lib64/libcam.hal3a.v3.lsctbl.so|213f1426e9ef2dea338249b1182f66b4d8dfb67f
 vendor/lib64/libcam.hal3a.v3.nvram.so|b2f31a21b250bc6a6b42a8aaa2ed68a0aa928772
 vendor/lib64/libcam.hal3a.v3.so|3cc1b8fb8c82c7bdd59308410c2c063b5ebf8e6a
 vendor/lib64/libcam.halisp.so|b95a546006a320264c5bb2f01b0b33fe907e4377
-vendor/lib64/libcam.halsensor.so|1cbaeaac2c4e08ae5e011fff5e7362d17810acd4
+vendor/lib64/libcam.halsensor.so|1cbaeaac2c4e08ae5e011fff5e7362d17810acd4|413a392d630698a3b19962ada76b93ab4a4bd094
 vendor/lib64/libcam.iopipe.so|41b617dfa8a25937a882442681431381ee5c16ec
 vendor/lib64/libcam.lcs.so|150e91aec9af6e3c704a9e0d988dfe14405086eb
 vendor/lib64/libcam.pdtblgen.so|a13dba8ad28a364b12f997da8069dee70b71bb65
