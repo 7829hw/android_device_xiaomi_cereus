@@ -5,3 +5,4 @@ allow proc_tp proc:filesystem associate;
 # outside /data/vendor, so it has to be a core data type.
 type gf_data_file, file_type, data_file_type, core_data_file_type;
 type thermal_link_device, dev_type;
+type vendor_sysfs_display_idle, fs_type, sysfs_type;

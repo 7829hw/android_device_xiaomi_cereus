@@ -20,6 +20,7 @@ from extract_utils.main import (
 namespace_imports = [
     'device/xiaomi/cereus',
     'hardware/mediatek',
+    'hardware/mediatek/libmtkperf_client',
 ]
 
 blob_fixups: blob_fixups_user_type = {
@@ -48,10 +49,7 @@ blob_fixups: blob_fixups_user_type = {
         # Bind libbinder/libhidlbase to AOSP libutils instead of the old
         # String16 copies in libmtkutils, which librilfusion loads first
         .add_needed('libutils.so'),
-    (
-        'vendor/bin/dconfig',
-        'vendor/lib64/libpowerhal.so',
-    ): blob_fixup()
+    'vendor/bin/dconfig': blob_fixup()
         # The blobs reserve the Android 9 sizeof(XMLDocument) on the stack
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'vendor/lib64/libcam.utils.sensorprovider.so': blob_fixup()

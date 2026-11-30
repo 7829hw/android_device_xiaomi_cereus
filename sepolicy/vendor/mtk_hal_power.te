@@ -1,0 +1,2 @@
+# The 1.2 stub forwards MTK power hints to the AIDL power HAL
+binder_call(mtk_hal_power, hal_power_default)
