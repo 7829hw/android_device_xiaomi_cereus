@@ -105,19 +105,14 @@ vendor/etc/aurisys_config.xml
 vendor/etc/aurisys_param/Speech_AudioParam.xml
 
 # Bluetooth
-vendor/bin/hw/android.hardware.bluetooth@1.0-service-mediatek
-vendor/etc/init/android.hardware.bluetooth@1.0-service-mediatek.rc
 vendor/etc/init/init.bt_drv.rc
-vendor/lib/libbluetooth_mtk_pure.so
+# Bluetooth vendor libraries for the AIDL HAL of hardware/mediatek - Motorola
+# mt6765-common lineage-24.0 (TONGA S3RQS32.20-42-10-9-12)
+vendor/lib64/libbluetooth_mtk.so|68bfe63c0a1a5dd8f15b3092ba5fb58668bc5569
+vendor/lib64/libbluetooth_mtk_pure.so|8b3bd37179cc6cddb0ab9c14fe95c3686b0f0aa9
+vendor/lib64/libbt-vendor.so|a1b6e2a65157c88c2e904e83e49609433bbd031f
 vendor/lib/libcvsd_mtk.so
 vendor/lib/libmsbc_mtk.so
-vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-mediatek.so
-vendor/lib64/libbluetooth_hw_test.so
-vendor/lib64/libbluetooth_mtk.so
-vendor/lib64/libbluetooth_mtk_pure.so
-vendor/lib64/libbluetooth_relayer.so
-vendor/lib64/libbluetoothem_mtk.so
-vendor/lib64/libbt-vendor.so
 vendor/lib64/libcvsd_mtk.so
 vendor/lib64/libmsbc_mtk.so
 
@@ -366,11 +361,7 @@ vendor/lib64/vendor.mediatek.hardware.camera.security@1.0.so
 
 # Engineer mode / ATCI
 vendor/bin/atci_service
-vendor/bin/atcid
-vendor/bin/em_hidl
 vendor/etc/init/atci_service.rc
-vendor/etc/init/atcid.rc
-vendor/etc/init/em_hidl_user.rc
 vendor/lib64/vendor.mediatek.hardware.atci@1.0.so
 vendor/lib64/vendor.mediatek.hardware.engineermode@1.0.so
 vendor/lib64/vendor.mediatek.hardware.engineermode@1.1.so
@@ -398,7 +389,8 @@ vendor/firmware/gt1151_default_firmware2.img
 vendor/firmware/mt6631_fm_v1_coeff.bin
 vendor/firmware/mt6631_fm_v1_patch.bin
 vendor/firmware/soc1_0_patch_mcu_1_1_hdr.bin
-vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin
+# soc1_0_ram_bt_1_1_hdr.bin: from UMIDIGI_Note_90C_V1.0_20241219, as pinned by Motorola mt6765-common lineage-24.0
+vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin|b3ee7d786b61456141dc5aea9ebfa3de1cd5e041
 vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin
 
@@ -840,19 +832,15 @@ vendor/lib/libthermalalgo.so
 vendor/lib64/libmtcloader.so
 
 # Wi-Fi / Connectivity (WMT)
-vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek
 vendor/bin/stp_dump3
 # wmt_launcher: Motorola mt6765-common lineage-24.0 (TONGA S3RQS32.20-42-10-9-12), speaks the WMT detect ioctls of the 4.19 kernel
 vendor/bin/wmt_launcher|26dc0e82577c80f370111eea5aa70270207932b9
 # wmt_loader: Motorola mt6765-common lineage-24.0 (TONGA S3RQS32.20-42-10-9-12), speaks the WMT detect ioctls of the 4.19 kernel
 vendor/bin/wmt_loader|049810697f7023c40f59839049a4e108e288ff79
-vendor/etc/init/android.hardware.wifi@1.0-service-lazy-mediatek.rc
 vendor/etc/init/init.fmradio_drv.rc
 vendor/etc/init/init.wlan_drv.rc
 vendor/etc/init/init.wmt_drv.rc
 vendor/etc/init/init_connectivity.rc
-vendor/lib64/libwifi-hal.so
-vendor/lib64/libwifitest.so
 
 # Security certificates
 vendor/etc/security/cacerts/00673b5b.0

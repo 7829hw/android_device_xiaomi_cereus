@@ -31,3 +31,4 @@
 /vendor/lib(64)?/libPVRMtkutils\.so u:object_r:same_process_hal_file:s0
 /vendor/bin/hw/android\.hardware\.usb-service\.mediatek u:object_r:mtk_hal_usb_exec:s0
 /vendor/bin/hw/android\.hardware\.usb\.gadget-service\.mediatek u:object_r:mtk_hal_usb_exec:s0
+/vendor/bin/hw/android\.hardware\.bluetooth-service\.mediatek u:object_r:mtk_hal_bluetooth_exec:s0

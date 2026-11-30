@@ -235,6 +235,7 @@ PRODUCT_COPY_FILES += \
 
 # Bluetooth
 PRODUCT_PACKAGES += \
+    android.hardware.bluetooth-service.mediatek \
     android.hardware.bluetooth.audio-impl \
     audio.bluetooth.default
 
@@ -371,6 +372,10 @@ PRODUCT_PACKAGES += \
     TetheringConfigOverlay \
     WifiOverlay \
     wlan_assistant
+
+# Wi-Fi HAL
+PRODUCT_PACKAGES += \
+    android.hardware.wifi-service
 
 # Call proprietary blob setup
 $(call inherit-product, vendor/xiaomi/cereus/cereus-vendor.mk)
