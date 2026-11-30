@@ -1,8 +1,5 @@
 # /data/gf_data (init.project.rc)
 allow vendor_init gf_data_file:dir { create getattr setattr open read ioctl };
 
-# ro.vendor.bluetooth.* quirks from vendor.prop
-set_prop(vendor_init, vendor_bluetooth_quirk_prop)
-
 # vendor.debug.ae_mgr_ccu.enable from vendor.prop (labelled mtk_emcamera_prop by vendor.debug.ae_mgr. prefix)
 set_prop(vendor_init, mtk_emcamera_prop)

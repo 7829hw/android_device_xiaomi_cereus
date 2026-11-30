@@ -1,2 +1,1 @@
 allow mtk_hal_bluetooth proc_cmdline:file r_file_perms;
-get_prop(mtk_hal_bluetooth, vendor_bluetooth_quirk_prop)
