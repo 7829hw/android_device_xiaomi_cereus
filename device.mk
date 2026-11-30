@@ -109,7 +109,10 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.device@3.3.vendor \
     android.hardware.camera.device@3.4.vendor \
     android.hardware.camera.device@3.5.vendor \
+    android.hardware.camera.device@3.6.vendor \
     android.hardware.camera.provider@2.4.vendor \
+    android.hardware.camera.provider@2.5.vendor \
+    android.hardware.camera.provider@2.6.vendor \
     android.hardware.gnss.measurement_corrections@1.0.vendor \
     android.hardware.gnss.visibility_control@1.0.vendor \
     android.hardware.gnss@1.0.vendor \
@@ -332,6 +335,7 @@ PRODUCT_PACKAGES += \
 # Shims
 PRODUCT_PACKAGES += \
     libshim_base \
+    libshim_orms \
     libshim_propertymap \
     libshim_sensors
 

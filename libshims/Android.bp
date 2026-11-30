@@ -38,3 +38,10 @@ cc_library_shared {
     compile_multilib: "both",
     vendor: true,
 }
+
+cc_library_shared {
+    name: "libshim_orms",
+    srcs: ["orms/OrmsHalClient.cpp"],
+    compile_multilib: "64",
+    vendor: true,
+}

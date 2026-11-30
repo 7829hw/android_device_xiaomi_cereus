@@ -83,29 +83,28 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('android.hardware.bluetooth.a2dp@1.0.so'),
     'vendor/lib64/libmtkcam_stdutils.so': blob_fixup()
         .add_needed('libshim_propertymap.so'),
+    'vendor/lib64/libmtkcam_featurepolicy.so': blob_fixup()
+        # The Realme HAL asks the Oplus ORMS client for scene hints and
+        # null-checks it; drop the odm libraries for a stub that returns null
+        .remove_needed('libormshalclient.so')
+        .remove_needed('vendor.oplus.hardware.orms@1.0.so')
+        .add_needed('libshim_orms.so'),
     (
         'vendor/lib/libJpgDecPipe.so',
         'vendor/lib/libMtkOmxVdecEx.so',
         'vendor/lib/libMtkOmxVenc.so',
         'vendor/lib/libmhalImageCodec.so',
-        'vendor/lib64/hw/vendor.mediatek.hardware.mms@1.5-impl.so',
-        'vendor/lib64/lib_bsscore.so',
-        'vendor/lib64/libabfadp.so',
-        'vendor/lib64/libcam.feature_utils.so',
-        'vendor/lib64/libcam.iopipe.so',
-        'vendor/lib64/libfeature.face.so',
-        'vendor/lib64/libimageio_plat_drv.so',
-        'vendor/lib64/libmtkcam.featurepipe.capture.so',
-        'vendor/lib64/libmtkcam.featurepipe.streaming.so',
-        'vendor/lib64/libmtkcam.featurepipe.vsdof_util.so',
-        'vendor/lib64/libmtkcam_3rdparty.mtk.so',
-        'vendor/lib64/libmtkcam_3rdparty.so',
-        'vendor/lib64/libmtkcam_hwnode.so',
     ): blob_fixup()
         # The Motorola (S) libdpframework that the graphics set needs has a
         # different DpIspStream/DpAsyncBlitStream ABI; keep every P user on
-        # the P copy so a process never mixes the two
+        # the P copy so a process never mixes the two (the Realme camera
+        # HAL uses the Motorola copy)
         .replace_needed('libdpframework.so', 'libdpframework_p.so'),
+    'vendor/lib64/hw/vendor.mediatek.hardware.mms@1.5-impl.so': blob_fixup()
+        .replace_needed('libdpframework.so', 'libdpframework_p.so')
+        # It allocates the P JpgEncHal (0x1b0 bytes); the Realme
+        # libJpgEncPipe that the camera HAL needs has a larger object
+        .replace_needed('libJpgEncPipe.so', 'libJpgEncPipe_p.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
