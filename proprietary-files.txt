@@ -674,7 +674,8 @@ vendor/bin/ccci_mdinit
 vendor/bin/ccci_rpcd
 vendor/bin/charon
 vendor/bin/epdg_wod
-vendor/bin/fuelgauged
+# fuelgauged: Motorola mt6765-common lineage-24.0 (TONGA S3RQS32.20-42-10-9-12), speaks the gauge netlink ABI of the 4.19 kernel
+vendor/bin/fuelgauged|2ea00944785f36bacc86cdcfcbd699992d2a6f22
 vendor/bin/gsm0710muxd
 vendor/bin/hw/mtkfusionrild
 vendor/bin/ipsec_mon
@@ -749,7 +750,8 @@ vendor/etc/virtual-spn-conf-by-efpnn.xml
 vendor/etc/virtual-spn-conf-by-efspn.xml
 vendor/etc/virtual-spn-conf-by-imsi.xml
 vendor/lib/libccci_util.so
-vendor/lib/libfgauge_gm30.so
+# libfgauge_gm30.so: Motorola mt6765-common lineage-24.0 (TONGA S3RQS32.20-42-10-9-12), speaks the gauge netlink ABI of the 4.19 kernel
+vendor/lib/libfgauge_gm30.so|0fdf7e0e758745c4530b4641885e64064462bfae
 vendor/lib/libipsec_ims_shr.so
 vendor/lib/libmtkcutils.so
 vendor/lib/libmtkproperty.so
