@@ -133,8 +133,6 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0.vendor \
     android.hardware.sensors@2.0.vendor \
     android.hardware.soundtrigger@2.2.vendor \
-    android.hardware.usb@1.0.vendor \
-    android.hardware.usb@1.1.vendor \
     android.hardware.wifi@1.0.vendor \
     android.hardware.wifi@1.1.vendor \
     android.hardware.wifi@1.2.vendor \
@@ -269,16 +267,11 @@ PRODUCT_PACKAGES += \
     init.connectivity.rc \
     init.modem.rc \
     init.mt6765.rc \
-    init.mt6765.usb.rc \
     init.project.rc \
     init.recovery.mt6765.rc \
     init.sensor_1_0.rc \
     init.target.rc \
     ueventd.mt6765.rc
-
-# Keep the USB init script from rootdir instead of the one the
-# hardware/mediatek gadget HAL installs under the same name
-$(call soong_config_set_bool,mediatek_gadget,use_custom_usb_gadget_rc,true)
 
 # Input
 PRODUCT_COPY_FILES += \
@@ -356,6 +349,13 @@ PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 # ImsInit hack
 PRODUCT_PACKAGES += \
     ImsInit
+
+# USB (AIDL USB and gadget HALs with the MediaTek gadget rc, as on the
+# Motorola mt6765 devices; usbd needs IUsbGadget)
+PRODUCT_PACKAGES += \
+    android.hardware.usb-service.mediatek \
+    android.hardware.usb.gadget-service.mediatek \
+    init.mt6765.usb.rc
 
 # VNDK
 PRODUCT_PACKAGES += \

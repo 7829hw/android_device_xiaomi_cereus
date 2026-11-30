@@ -375,3 +375,6 @@ persist.log.tag.MAPI-SocketConnection=I
 persist.log.tag.MAPI-SocketListener=I
 persist.log.tag.MAPI-CommandProcessor=I
 ro.surface_flinger.primary_display_orientation=0
+
+# USB
+vendor.usb.controller=musb-hdrc
