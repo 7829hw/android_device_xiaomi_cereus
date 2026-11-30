@@ -1,9 +1,8 @@
 # All blobs below are extracted from ALPS-Vendor-0.4-ARM64-cereus.zip
 # (vendor fingerprint xiaomi/cereus/cereus:9/PPR1.180610.011/V11.0.5.0.PCGMIXM)
 
-# AEE (libs only; daemons dropped)
+# AEE (libs only; daemons dropped; libudf comes with the graphics set)
 vendor/lib64/libdirect-coredump.so
-vendor/lib64/libudf.so
 
 # Audio - tuning params
 vendor/etc/audio_param/AudioParamOptions.xml
@@ -398,7 +397,6 @@ vendor/firmware/fm_cust.cfg
 vendor/firmware/gt1151_default_firmware2.img
 vendor/firmware/mt6631_fm_v1_coeff.bin
 vendor/firmware/mt6631_fm_v1_patch.bin
-vendor/firmware/rgx.fw
 vendor/firmware/soc1_0_patch_mcu_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin
@@ -446,62 +444,95 @@ vendor/lib64/hw/flp.default.so
 vendor/lib64/hw/gps.default.so
 vendor/lib64/lbs_hidl_service-impl.so
 
-# Graphics (PowerVR GE8320 / display)
-vendor/bin/hw/vendor.mediatek.hardware.gpu@1.0-service
-vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
-vendor/etc/init/vendor.mediatek.hardware.gpu@1.0-service.rc
-vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
-vendor/etc/vintf/manifest/android.hardware.gpu@1.0-service.xml
-vendor/lib/hw/gralloc.mt6765.so
+# Graphics (PowerVR GE8320, DDK 1.13@5776728) - from TheMuppets/proprietary_vendor_motorola_mt6765-common
+# lineage-24.0 (XT2165-5 TONGA S3RQS32.20-42-10-9-12), already fixed up there; GLES is 64-bit only
+vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek|9b099deda9a73d8de3fe6fbfc5b2e71cda523258
+vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service|6c5f16150efb8dd2738586b1e0300fd6422a97b0
+vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc|dd48a1013b401d4ff2f23645709b299578c2e7cc
+vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc|80106d28e86f0091c2846d1b16be8ffbd71c112f
+vendor/lib/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so;FIX_SONAME|6be52fe63ea0f6ff872395d253c6439c57587e8c
+vendor/lib/hw/gralloc.rogue.so;DISABLE_CHECKELF|41dd8fee5bdef49fe51cc21ae1e1d380d7cfe449
+vendor/lib/libged.so|5d20160e87eea2ab6b0874768f96235cd796d370
+vendor/lib/libgpud.so|f1a1c04f9c29f1e7422df72b2e2454b30dfbfabc
+vendor/lib/libgralloc_extra.so|841c04c56a1c96a2edaa79887cbf6c1bfcb12f9c
+vendor/lib/libgralloc_metadata.so|08feceeab4caa790152e95bd892be7bd43e8ab8d
+vendor/lib/libmpvr.so|bf4150a09f4417daf0b19a5cc15c8f2741632c82
+vendor/lib/libPVRMtkutils.so;DISABLE_DEPS|3ae7de672cbd3e6fc63085d5c3fd68578442b6d1
+vendor/lib/libsrv_um.so;DISABLE_DEPS|5e11202346fb8ba7f08f41f591e52bd9028c279d
+vendor/lib/mt6765/libdpframework.so;SYMLINK=vendor/lib/libdpframework.so|c7d32d072dba9f95097ec8dafcff0530c1751d3c
+vendor/lib/mt6765/libpq_prot.so;SYMLINK=vendor/lib/libpq_prot.so|fef4ea2bcf01606621e82396a93a32e251cb4b3d
+vendor/lib/vendor.mediatek.hardware.pq@2.0.so|92d178cb45e30f3efbe7a726e50a16dd7b3f4031
+vendor/lib64/egl/libEGL_mtk.so|51eaf9230793a34a71a0be67671af8a375bb13d7
+vendor/lib64/egl/libGLES_meow.so|dd4a5675b3926012fee06f3548d019e4c9231328
+vendor/lib64/egl/libGLESv1_CM_mtk.so|d8eb08305ca7db7dd75223f8c44698d1120b4062
+vendor/lib64/egl/libGLESv2_mtk.so|93285041abb4c8694e31139b8304ced40515ffb8
+vendor/lib64/egl/libMEOW_data.so|18fcff200b74f2c8e4f445705e4406a4fec31cfa
+vendor/lib64/egl/libMEOW_gift.so|f47018da376ed443f561e8a35a2e9fcc40ceacf5
+vendor/lib64/egl/libMEOW_qt.so|6f733c94ec6461a98b2e3a5eee864b907019ef0b
+vendor/lib64/egl/libMEOW_trace.so|65ee12384cf707d8ec916816fb9da3866a37781b
+vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so;FIX_SONAME|dfbb1ced4477db3778f1bcbc637eb2ad4c800d2a
+vendor/lib64/hw/gralloc.rogue.so|803b42549048b318bbb641d415b1a710d1b0c738
+vendor/lib64/hw/hwcomposer.mt6765.so|73650c27630b5848fc9c140d4f51987ca86e3e99
+vendor/lib64/hw/vendor.mediatek.hardware.pq@2.12-impl.so|909824884de74af51e3ab81c711c6dbd7af643d2
+vendor/lib64/hw/vulkan.mt6765.so;FIX_SONAME|9674b9d3996f7fb81191e5cf0429fc2953f0ad69
+vendor/lib64/libcomposer_ext.so|3c4213b64d3f62579480363fbdc796d9a706b469
+vendor/lib64/libDefaultFpsActor.so|1f8063dbbdff83561f802903db3ea79ba5541219
+vendor/lib64/libFrameRecord.so|a933ecc830d8516036d891daa3086cead3917fbe
+vendor/lib64/libged.so|96b0659a4214eaea4b88d0b07dd7c93958eb8367
+vendor/lib64/libglslcompiler.so|32317c53c101c8831d27a9fcb2325a4a0d8eafb8
+vendor/lib64/libgpu_aux.so|3350c2af62efdaca16a907470c2b66323457bfbe
+vendor/lib64/libgpud.so|2f7349af51fa58fcd447f85ce3a78bb7e256cba9
+vendor/lib64/libgralloc_extra.so|af15c93e2e4598c4145621824bab4bb127beeae4
+vendor/lib64/libgralloc_metadata.so|f823e559c054d8abc0177e5b38709083ebf5afd7
+vendor/lib64/libgralloctypes_mtk.so|c487e5f29ff7b9fed024cc3c3868a2ae21a76f54
+vendor/lib64/libIMGegl.so|aeb429dfff5bfab09e56c71c17e7c41d8deb1392
+vendor/lib64/libminiui.so|769a2b445b0729b354c4c56934b93d5b50e669bb
+vendor/lib64/libmml.so|37856bf3f29b9a212083b711bb003efd900a41df
+vendor/lib64/libmpvr.so|08bad9e37bf4d5e4bd8b56e2c48bd726105250a0
+vendor/lib64/libNoFpsActor.so|1138531d44cb99e7806ebb02bd73ce45fd8cb6fc
+vendor/lib64/libOpenCL.so|e0b0c0d9005ce0ba92ec8e5596fdfc2f02df1d50
+vendor/lib64/libpixelflinger.so|e558a3b2ff4f3634996ba7e932212a6ea36b48b2
+vendor/lib64/libpq_cust.so|55f3bfb62ebfd39f7007d715bb8216ef08786534
+vendor/lib64/libpqframework.so|fbb6146da1e00e1153d9de739adc0fbe42efe496
+vendor/lib64/libpqparamparser.so|2e529609d74c61561a3e500ac05f857106d5c828
+vendor/lib64/libpqpconfig.so|d9cb714c0517e597d4f67342650f3306eda5b877
+vendor/lib64/libPVRMtkutils.so;DISABLE_DEPS|f7c68b4a060cc8af5ec77af20ee4cc28d10992f8
+vendor/lib64/libPVROCL.so|67e05544b1ddb0aff6c460643607ed4475de25e1
+vendor/lib64/libPVRScopeServices.so|4419bc666e7ce6461d18e832d2b0bed79b28174a
+vendor/lib64/libsrv_um.so;DISABLE_DEPS|2d13625a5e79f21b2f3acb5d36298c217f0cf8e7
+vendor/lib64/libudf.so|66324571c3f69057b250bce3b0d58c386da0c25b
+vendor/lib64/libufwriter.so|9021d4e345ac52bad5e7fc0bf1d16beee3a4008d
+vendor/lib64/libusc.so|ef280977c93c3d2c94447a172a9b09a306f25ce7
+vendor/lib64/mt6765/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so|d70f078905364d70a294d73a36ab242799999249
+vendor/lib64/mt6765/libpq_prot.so;SYMLINK=vendor/lib64/libpq_prot.so|8b0769a5131787c575692df9e6c4fe0299e92c48
+vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so|60f1095516826da13d42694f78cceb01521099f0
+vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so|6102271aadc8f7f2038ea06b6e20a7031c4750eb
+vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so|b1c36fa0c502b2ca2c6bb2740a1fc9c2d681314c
+vendor/lib64/vendor.mediatek.hardware.pq@2.0.so|d8949de9ec88d33b07f193e2d331e75c436b9f43
+vendor/lib64/vendor.mediatek.hardware.pq@2.1.so|a8059900449987586fea266068557716c985f3ab
+vendor/lib64/vendor.mediatek.hardware.pq@2.10.so|e0214c538b6375b35fe4efde9c81bfab19a8f6df
+vendor/lib64/vendor.mediatek.hardware.pq@2.11.so|6a15baf3d664c9448e1a644b3f140fdfe2c755fc
+vendor/lib64/vendor.mediatek.hardware.pq@2.12.so|3d5746f4b02db460e3eb2c18ad70e92d69715ce8
+vendor/lib64/vendor.mediatek.hardware.pq@2.2.so|7e88433669262811719b02e726058217a561fed7
+vendor/lib64/vendor.mediatek.hardware.pq@2.3.so|55416b95b6d2f448a6a0103a3bae621dab7d4f60
+vendor/lib64/vendor.mediatek.hardware.pq@2.4.so|febeb06adfb817360e1337e65c8e7849d9200db4
+vendor/lib64/vendor.mediatek.hardware.pq@2.5.so|4d9860c11a43c78a706a1cddb6421f914ac46d8c
+vendor/lib64/vendor.mediatek.hardware.pq@2.6.so|e962d8fa4f2b28cae2ce7f0aa360fd661d97ee1c
+vendor/lib64/vendor.mediatek.hardware.pq@2.7.so|18a0748f40778199401235bb6b10f021fd1cc8b5
+vendor/lib64/vendor.mediatek.hardware.pq@2.8.so|f479e708f3464004b87285b191506845489cda32
+vendor/lib64/vendor.mediatek.hardware.pq@2.9.so|1722be8daae0f201bef1f7f127a89ecb1a097b68
+vendor/firmware/rgx.fw|415f28d3597302d9777851937c2bbb8d873ecb30
+vendor/firmware/rgx.sh|59f7bb88bd036253aae1a6780c83da2a23dad8bb
+
+# Graphics - cereus P libraries kept for the P camera, codec and mms blobs
 vendor/lib/libbwc.so
-vendor/lib/libdpframework.so
-vendor/lib/libged.so
-vendor/lib/libgpud.so
-vendor/lib/libgralloc_extra.so
-vendor/lib/libion_mtk.so
-vendor/lib/libion_ulit.so
-vendor/lib/libmpvr.so
-vendor/lib/libpq_cust_base.so
-vendor/lib/libpq_prot.so
-vendor/lib/libsrv_um.so
-vendor/lib/vendor.mediatek.hardware.gpu@1.0.so
-vendor/lib/vendor.mediatek.hardware.pq@2.0.so
-vendor/lib64/egl/libEGL_mtk.so
-vendor/lib64/egl/libGLES_meow.so
-vendor/lib64/egl/libGLESv1_CM_mtk.so
-vendor/lib64/egl/libGLESv2_mtk.so
-vendor/lib64/egl/libMEOW_trace.so
-vendor/lib64/hw/gralloc.mt6765.so
-vendor/lib64/hw/hwcomposer.mt6765.so
-vendor/lib64/hw/vendor.mediatek.hardware.pq@2.3-impl.so
-vendor/lib64/hw/vulkan.mt6765.so
-vendor/lib64/libIMGegl.so
-vendor/lib64/libOpenCL.so
-vendor/lib64/libPVROCL.so
-vendor/lib64/libPVRScopeServices.so
 vendor/lib64/libbwc.so
-vendor/lib64/libdpframework.so
-vendor/lib64/libged.so
-vendor/lib64/libglslcompiler.so
-vendor/lib64/libgpu_aux.so
-vendor/lib64/libgpud.so
-vendor/lib64/libgralloc_extra.so
+vendor/lib/libion_mtk.so
 vendor/lib64/libion_mtk.so
+vendor/lib/libion_ulit.so
 vendor/lib64/libion_ulit.so
-vendor/lib64/libmemtrack_GL.so
-vendor/lib64/libmmprofile.so
-vendor/lib64/libmpvr.so
-vendor/lib64/libpq_cust_base.so
-vendor/lib64/libpq_prot.so
-vendor/lib64/libsrv_um.so
-vendor/lib64/libtqvalidate.so
-vendor/lib64/libufwriter.so
-vendor/lib64/libusc.so
-vendor/lib64/vendor.mediatek.hardware.gpu@1.0.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.0.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.1.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.2.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.3.so
+vendor/lib/libdpframework.so:vendor/lib/libdpframework_p.so;FIX_SONAME
+vendor/lib64/libdpframework.so:vendor/lib64/libdpframework_p.so;FIX_SONAME
 
 # Keymaster / Gatekeeper / TEE (Microtrust)
 vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service

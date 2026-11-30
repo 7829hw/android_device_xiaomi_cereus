@@ -9,6 +9,9 @@ from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
 )
+from extract_utils.fixups_lib import (
+    lib_fixups,
+)
 from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
@@ -51,9 +54,6 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         # The blobs reserve the Android 9 sizeof(XMLDocument) on the stack
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
-    'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.3-impl.so': blob_fixup()
-        # Thread::run() on an object no sp<> owns yet aborts in new libutils
-        .replace_needed('libutils.so', 'libutils-v32.so'),
     'vendor/lib64/libcam.utils.sensorprovider.so': blob_fixup()
         .add_needed('libshim_sensors.so'),
     (
@@ -65,8 +65,6 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libshim_base.so'),
     'vendor/etc/init/lbs_hidl_service.rc': blob_fixup()
         .regex_replace('\r\n', '\n'),
-    'vendor/lib64/libudf.so': blob_fixup()
-        .replace_needed('libunwindstack.so', 'libunwindstack-v29.so'),
     (
         'vendor/lib/libaudioprimarydevicehalifclient.so',
         'vendor/lib64/libaudioprimarydevicehalifclient.so',
@@ -82,6 +80,29 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('android.hardware.bluetooth.a2dp@1.0.so'),
     'vendor/lib64/libmtkcam_stdutils.so': blob_fixup()
         .add_needed('libshim_propertymap.so'),
+    (
+        'vendor/lib/libJpgDecPipe.so',
+        'vendor/lib/libMtkOmxVdecEx.so',
+        'vendor/lib/libMtkOmxVenc.so',
+        'vendor/lib/libmhalImageCodec.so',
+        'vendor/lib64/hw/vendor.mediatek.hardware.mms@1.5-impl.so',
+        'vendor/lib64/lib_bsscore.so',
+        'vendor/lib64/libabfadp.so',
+        'vendor/lib64/libcam.feature_utils.so',
+        'vendor/lib64/libcam.iopipe.so',
+        'vendor/lib64/libfeature.face.so',
+        'vendor/lib64/libimageio_plat_drv.so',
+        'vendor/lib64/libmtkcam.featurepipe.capture.so',
+        'vendor/lib64/libmtkcam.featurepipe.streaming.so',
+        'vendor/lib64/libmtkcam.featurepipe.vsdof_util.so',
+        'vendor/lib64/libmtkcam_3rdparty.mtk.so',
+        'vendor/lib64/libmtkcam_3rdparty.so',
+        'vendor/lib64/libmtkcam_hwnode.so',
+    ): blob_fixup()
+        # The Motorola (S) libdpframework that the graphics set needs has a
+        # different DpIspStream/DpAsyncBlitStream ABI; keep every P user on
+        # the P copy so a process never mixes the two
+        .replace_needed('libdpframework.so', 'libdpframework_p.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
@@ -89,6 +110,7 @@ module = ExtractUtilsModule(
     'xiaomi',
     namespace_imports=namespace_imports,
     blob_fixups=blob_fixups,
+    lib_fixups=lib_fixups,
     add_firmware_proprietary_file=False,
 )
 

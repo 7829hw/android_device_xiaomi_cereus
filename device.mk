@@ -77,12 +77,9 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
     android.hardware.gatekeeper@1.0-service
 
-# Graphics
+# Graphics (allocator and mapper 4.0 come with the Motorola blobs)
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.allocator@2.0-impl \
-    android.hardware.graphics.allocator@2.0-service \
-    android.hardware.graphics.composer@2.1-service \
-    android.hardware.graphics.mapper@2.0-impl-2.1
+    android.hardware.graphics.composer@2.1-service
 
 # Health
 PRODUCT_PACKAGES += \
@@ -362,8 +359,7 @@ PRODUCT_PACKAGES += \
 
 # VNDK
 PRODUCT_PACKAGES += \
-    libmedia_helper-v29 \
-    libunwindstack-v29
+    libmedia_helper-v29
 
 # Wi-Fi
 PRODUCT_PACKAGES += \

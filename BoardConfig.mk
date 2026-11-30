@@ -64,9 +64,6 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
-# Graphics
-$(call soong_config_set_bool,libui,legacy_gralloc,true)
-
 # Zygote: 64-bit only (see device.mk)
 ZYGOTE_FORCE_64 := true
 
