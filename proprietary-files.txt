@@ -211,7 +211,7 @@ vendor/lib64/libSonyIMX386PdafLibraryWrapper.so|1f34c0ad67889744dbad4f7e0e6d5782
 vendor/lib64/libSonyIMX519PdafLibrary.so|85d3baf216cdefc021f97d92c52d1acc590fd531
 vendor/lib64/libSonyIMX519PdafLibraryWrapper.so|17e1b20a6c77bdcb2ba31e363f5425e51f88932c
 vendor/lib64/libWaterMark.so|8a91d695a19baa7eed15c32aa02a0b61c8e39797
-vendor/lib64/lib_bsscore.so|6c4d61b537c7f4ba5842ea8755014332973562aa
+vendor/lib64/lib_bsscore.so|6c4d61b537c7f4ba5842ea8755014332973562aa|915a3f032be3058066e527d0e4b34a227d08a4d8
 vendor/lib64/libacdk.so|4363198eb632894be16845fd457462feacfba72a
 vendor/lib64/libarcsoft_distortion_correction.so|d9f66d5bbcb61e28ffcc7ddf86b2f5518e1c210a
 vendor/lib64/libarcsoft_dualcam_bokeh_api.so|7b64e46d679d6e3a4287b8368c0bd624187d511b
@@ -219,7 +219,7 @@ vendor/lib64/libarcsoft_dualcam_refocus_left.so|8e41a3fdb9b7f62ae81a92bb7739fc19
 vendor/lib64/libarcsoft_dualcam_refocus_preview.so|a76be2d2cd9b2ea9a6cb663b18b193658394cf1f
 vendor/lib64/libarcsoft_dualcam_refocus_right.so|e0c0cd20565bd5e3da9b2040f4a6d7c009971b37
 vendor/lib64/libarcsoft_lensstaindetection.so|4009cfcf8e7abdb1e3d605b45a52e83230feb0ed
-vendor/lib64/libcam.feature_utils.so|5ef1d4213e5fdd30a9274fd47ffd64e6bf1ebd20
+vendor/lib64/libcam.feature_utils.so|5ef1d4213e5fdd30a9274fd47ffd64e6bf1ebd20|418906d623f306b5bceab1ca4f5d4650f1055b22
 vendor/lib64/libcam.hal3a.cctsvr.so|427f4089eb4f540c24a8de2434cc8ddc570d334d
 vendor/lib64/libcam.hal3a.log.so|753edcf30f6395246b161fe06e2bdb19d4d4173e
 vendor/lib64/libcam.hal3a.v3.dng.so|b2e058b35cb747ac0891f7aef7cffcfdc04d41f7
@@ -228,7 +228,7 @@ vendor/lib64/libcam.hal3a.v3.nvram.so|b2f31a21b250bc6a6b42a8aaa2ed68a0aa928772
 vendor/lib64/libcam.hal3a.v3.so|3cc1b8fb8c82c7bdd59308410c2c063b5ebf8e6a
 vendor/lib64/libcam.halisp.so|b95a546006a320264c5bb2f01b0b33fe907e4377
 vendor/lib64/libcam.halsensor.so|1cbaeaac2c4e08ae5e011fff5e7362d17810acd4|413a392d630698a3b19962ada76b93ab4a4bd094
-vendor/lib64/libcam.iopipe.so|41b617dfa8a25937a882442681431381ee5c16ec
+vendor/lib64/libcam.iopipe.so|41b617dfa8a25937a882442681431381ee5c16ec|16d9593c48516c3bf624590423a8ca623d8c1839
 vendor/lib64/libcam.lcs.so|150e91aec9af6e3c704a9e0d988dfe14405086eb
 vendor/lib64/libcam.pdtblgen.so|a13dba8ad28a364b12f997da8069dee70b71bb65
 vendor/lib64/libcam.utils.sensorprovider.so|05741b7afaaed0f92e548bac9e84f5c1c5922dbc|63c6f7a147727b31324b24d1ae9876c2f554d791
@@ -260,9 +260,9 @@ vendor/lib64/libcameracustom.plugin.so|7220500e4cb90868f92c79b3c78aee8700b2584e
 vendor/lib64/libcameracustom.so|470ef80c66720d6cd7feb7a5476d23e4b1cf178f
 vendor/lib64/libcvface_api.so|715a9db3ce985863c6bf363c21a5fde0b63a38b3
 vendor/lib64/libeffecthal.base.so|faa2633c289240a1d0bfa0a8e3f0600da1db7c79
-vendor/lib64/libfeature.face.so|cb2ea873ee7f2f8722d4cb0e49cca5231c4b834f
+vendor/lib64/libfeature.face.so|cb2ea873ee7f2f8722d4cb0e49cca5231c4b834f|1b241cead6a5408a04aac4e7aaeb5bcd0421ef2d
 vendor/lib64/libfeature.stereo.provider.so|7e62af714f5f01c71315c83c5d34c08e8de3168c
-vendor/lib64/libfeature.vsdof.hal.so|16b92eb1f28372b1cf768229ce36659e1bb5c4e4
+vendor/lib64/libfeature.vsdof.hal.so|16b92eb1f28372b1cf768229ce36659e1bb5c4e4|447d164da409aee02ef73ec420768718280a65b2
 vendor/lib64/libfeature_3dnr.so|52ee0b67428f1f609293d41981146ee1c18395d4
 vendor/lib64/libfeature_eis.so|f70f6e45119256c7c0d6c2db101139d96d3b7835
 vendor/lib64/libfeature_fsc.so|b524d3a34018156a4f439426f8202e43d0eb1e17
@@ -271,7 +271,7 @@ vendor/lib64/libfeature_rss.so|09e41a1a3ff3c1e19bc85b1f075774a8cdaeac0a
 vendor/lib64/libfeatureiodrv_mem.so|c21ef5078a0a4d8c583340a757c2733dc45a69bf
 vendor/lib64/libgz_uree.so|458f4f98dd2a39dba55f255607c5b3e76aaa4dde
 vendor/lib64/libimageio.so|f4ee68e3df79aa3f4e7fd0df9d48b9ce4d80ab24
-vendor/lib64/libimageio_plat_drv.so|48f56fbc16b4de9ae0268a26f79462ef92323496
+vendor/lib64/libimageio_plat_drv.so|48f56fbc16b4de9ae0268a26f79462ef92323496|cd3858595a24e2900850c0237703ea71c5a5f81c
 vendor/lib64/libimageio_plat_pipe.so|54812ee26f83ca76a7c3e0d78e1bf7210f6ca107
 vendor/lib64/libispcameraca.so|b88bb915ebe01d06ba53deb596e49360c00b7454
 vendor/lib64/liblpcnr.so|7de8858fc6888b6d2f174922fe6f980307fe3860
@@ -279,15 +279,15 @@ vendor/lib64/libmfllcore.so|f947dd30059eed1082e5ca235c7acad76a3fde1d
 vendor/lib64/libmpbase.so|8b4133e220f01f5e4e411ce9fc779c00bbd31d54
 vendor/lib64/libmsnr.so|e1780f9fea2ec1f786d1c504909987a2b990db4e
 vendor/lib64/libmtkcam.eventcallback.so|6dc49fe079ceba9ae109f63505c8fbe718229429
-vendor/lib64/libmtkcam.featurepipe.capture.so|44f67e55c3df1b97c0df333c91b4157a74453f9d
-vendor/lib64/libmtkcam.featurepipe.depthmap.so|907dfd459feb28f27b394e478fb90d3ca2847a5e
-vendor/lib64/libmtkcam.featurepipe.streaming.so|fa6cd1f7481814baa598a4ac8df36f8bc28ef646
-vendor/lib64/libmtkcam.featurepipe.vsdof_util.so|a3e5c38ff1f73fe93b70364eb648dde1de3f9d84
+vendor/lib64/libmtkcam.featurepipe.capture.so|44f67e55c3df1b97c0df333c91b4157a74453f9d|5db8722ab4e8f534643a4480137c685e04a567e9
+vendor/lib64/libmtkcam.featurepipe.depthmap.so|907dfd459feb28f27b394e478fb90d3ca2847a5e|6f60f08c940ca51e1e86f4ef7cb615968d934cb6
+vendor/lib64/libmtkcam.featurepipe.streaming.so|fa6cd1f7481814baa598a4ac8df36f8bc28ef646|5d374906e2db5f4e45c940610a407a8e08f86993
+vendor/lib64/libmtkcam.featurepipe.vsdof_util.so|a3e5c38ff1f73fe93b70364eb648dde1de3f9d84|df13cd82ffaf0d0aa726fc5e3f5628d53a9efec3
 vendor/lib64/libmtkcam.logicalmodule.so|501d8f4d5c5f38dfa24413df790c7c8cb79f8b6d
 vendor/lib64/libmtkcam_3rdparty.core.so|47f752a579839ba26ca1384795d0d5ea9c3b1bc4
 vendor/lib64/libmtkcam_3rdparty.customer.so|f3c5df3a7cd9542866709f89a0055c6146e4e045
-vendor/lib64/libmtkcam_3rdparty.mtk.so|650901eb2144fe8de7755c1b51a2eb32d345e2b1
-vendor/lib64/libmtkcam_3rdparty.so|968416bfee0c1f7eb10a90ebd971fe2ddef73684
+vendor/lib64/libmtkcam_3rdparty.mtk.so|650901eb2144fe8de7755c1b51a2eb32d345e2b1|8787f06a35f6475a6d5c034b23807ef76ae8651a
+vendor/lib64/libmtkcam_3rdparty.so|968416bfee0c1f7eb10a90ebd971fe2ddef73684|8668aa73f79b0151ab50b1441d9a9771a1a380db
 vendor/lib64/libmtkcam_calibration_convertor.so|80f974005c9818da51f28fecbb4b2d46230a0965
 vendor/lib64/libmtkcam_calibration_provider.so|6a260afc1a5b45ba7ab510decb15211ac8806d75
 vendor/lib64/libmtkcam_debugutils.so|d0839a1a88718bcde13a1332713376fc9f21aa78
@@ -305,7 +305,7 @@ vendor/lib64/libmtkcam_featurepolicy.so|91079aa1433de4a13e514c841f7cdfe26f1fde84
 vendor/lib64/libmtkcam_featureutils.so|cc727a6b565aaacfad6355b11c6979ccbe48b188
 vendor/lib64/libmtkcam_fwkutils.so|6629606f786dcdff2ce7db2d945d9a5ce6da97e7
 vendor/lib64/libmtkcam_grallocutils.so|62674dfc7b9948f7105c5dca9631ced03582f472
-vendor/lib64/libmtkcam_hwnode.so|2154f4a19fa44e8f3523be81ead400e9cb40b60b
+vendor/lib64/libmtkcam_hwnode.so|2154f4a19fa44e8f3523be81ead400e9cb40b60b|d4e4a48edc05dda10c94c59e8bf0f133fec16017
 vendor/lib64/libmtkcam_hwutils.so|ab23a79f09c52564dd9ab56af909c7a125e7b03d
 vendor/lib64/libmtkcam_imem.so|5e09607090cccb57c0efa3ab8cb88f0b16f78d0d
 vendor/lib64/libmtkcam_imgbuf.so|ece0e698ef66e829d5f872e1653c017a7a566b64
@@ -495,6 +495,8 @@ vendor/lib/libgralloc_metadata.so|08feceeab4caa790152e95bd892be7bd43e8ab8d
 vendor/lib/libmpvr.so|bf4150a09f4417daf0b19a5cc15c8f2741632c82
 vendor/lib/libPVRMtkutils.so;DISABLE_DEPS|3ae7de672cbd3e6fc63085d5c3fd68578442b6d1
 vendor/lib/libsrv_um.so;DISABLE_DEPS|5e11202346fb8ba7f08f41f591e52bd9028c279d
+vendor/lib/mt6765/libdpframework.so;SYMLINK=vendor/lib/libdpframework.so|c7d32d072dba9f95097ec8dafcff0530c1751d3c
+vendor/lib/mt6765/libpq_prot.so;SYMLINK=vendor/lib/libpq_prot.so|fef4ea2bcf01606621e82396a93a32e251cb4b3d
 vendor/lib/vendor.mediatek.hardware.pq@2.0.so|92d178cb45e30f3efbe7a726e50a16dd7b3f4031
 vendor/lib64/egl/libEGL_mtk.so|51eaf9230793a34a71a0be67671af8a375bb13d7
 vendor/lib64/egl/libGLES_meow.so|dd4a5675b3926012fee06f3548d019e4c9231328
@@ -507,7 +509,7 @@ vendor/lib64/egl/libMEOW_trace.so|65ee12384cf707d8ec916816fb9da3866a37781b
 vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so;FIX_SONAME|dfbb1ced4477db3778f1bcbc637eb2ad4c800d2a
 vendor/lib64/hw/gralloc.rogue.so|803b42549048b318bbb641d415b1a710d1b0c738
 vendor/lib64/hw/hwcomposer.mt6765.so|73650c27630b5848fc9c140d4f51987ca86e3e99
-vendor/lib64/hw/vendor.mediatek.hardware.pq@2.12-impl.so|909824884de74af51e3ab81c711c6dbd7af643d2|819fbf3516e3f84fb6d50723c640038842d69dd9
+vendor/lib64/hw/vendor.mediatek.hardware.pq@2.12-impl.so|909824884de74af51e3ab81c711c6dbd7af643d2
 vendor/lib64/hw/vulkan.mt6765.so;FIX_SONAME|9674b9d3996f7fb81191e5cf0429fc2953f0ad69
 vendor/lib64/libcomposer_ext.so|3c4213b64d3f62579480363fbdc796d9a706b469
 vendor/lib64/libDefaultFpsActor.so|1f8063dbbdff83561f802903db3ea79ba5541219
@@ -526,7 +528,7 @@ vendor/lib64/libmpvr.so|08bad9e37bf4d5e4bd8b56e2c48bd726105250a0
 vendor/lib64/libNoFpsActor.so|1138531d44cb99e7806ebb02bd73ce45fd8cb6fc
 vendor/lib64/libOpenCL.so|e0b0c0d9005ce0ba92ec8e5596fdfc2f02df1d50
 vendor/lib64/libpixelflinger.so|e558a3b2ff4f3634996ba7e932212a6ea36b48b2
-vendor/lib64/libpq_cust.so|55f3bfb62ebfd39f7007d715bb8216ef08786534|0ebde999488d2fd0e1110001fc30bc7dfef06229
+vendor/lib64/libpq_cust.so|55f3bfb62ebfd39f7007d715bb8216ef08786534
 vendor/lib64/libpqframework.so|fbb6146da1e00e1153d9de739adc0fbe42efe496
 vendor/lib64/libpqparamparser.so|2e529609d74c61561a3e500ac05f857106d5c828
 vendor/lib64/libpqpconfig.so|d9cb714c0517e597d4f67342650f3306eda5b877
@@ -537,16 +539,8 @@ vendor/lib64/libsrv_um.so;DISABLE_DEPS|2d13625a5e79f21b2f3acb5d36298c217f0cf8e7
 vendor/lib64/libudf.so|66324571c3f69057b250bce3b0d58c386da0c25b
 vendor/lib64/libufwriter.so|9021d4e345ac52bad5e7fc0bf1d16beee3a4008d
 vendor/lib64/libusc.so|ef280977c93c3d2c94447a172a9b09a306f25ce7
-# Graphics / camera / media - Realme R libdpframework and libpq_prot, the one
-# MDP framework for every user: the Motorola consumers allocate at least the R
-# object sizes and the R camera needs the R DpIspStream layout
-vendor/lib/libdpframework.so|1cc4f7d8a4d0cab9234954c72ccf581ba813cc86
-vendor/lib/libpq_prot.so|5b870737429c829c00e4a630e06bf35927c2753d
-vendor/lib64/libdpframework.so|d04ac301283baefa8879b54d1969ba54441143ad
-vendor/lib64/libpq_prot.so|a747810a2eac550205232c8a7dd1b401f40db611
-
-# Motorola libpq_prot only for the Motorola PQ HAL (SilkyBrightness, PQLoggingMechanism)
-vendor/lib64/libpq_prot_moto.so|fcfac54673c5b6e305ef119156bcae14978ddb30
+vendor/lib64/mt6765/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so|d70f078905364d70a294d73a36ab242799999249
+vendor/lib64/mt6765/libpq_prot.so;SYMLINK=vendor/lib64/libpq_prot.so|8b0769a5131787c575692df9e6c4fe0299e92c48
 vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so|60f1095516826da13d42694f78cceb01521099f0
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so|6102271aadc8f7f2038ea06b6e20a7031c4750eb
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so|b1c36fa0c502b2ca2c6bb2740a1fc9c2d681314c
@@ -571,6 +565,13 @@ vendor/lib/libdpframework.so:vendor/lib/libdpframework_p.so;FIX_SONAME
 vendor/lib64/libdpframework.so:vendor/lib64/libdpframework_p.so;FIX_SONAME
 vendor/lib/libpq_prot.so:vendor/lib/libpq_prot_p.so;FIX_SONAME
 vendor/lib64/libpq_prot.so:vendor/lib64/libpq_prot_p.so;FIX_SONAME
+
+# Graphics - Realme R libdpframework/libpq_prot for the R camera libraries,
+# whose C++ object layouts (DpIspStream) differ from the Motorola copies.
+# Stored with soname libdpframework_r/libpq_prot_r and libdpframework_r
+# linking libpq_prot_r.
+vendor/lib64/libdpframework_r.so|e895fb8ffd74c92aac6e4bc7f57934ec6ad373b3
+vendor/lib64/libpq_prot_r.so|10866aa506bf0b07195e1a0b95a94fdf9bf86aa7
 
 # ION / BWC - from TheMuppets/proprietary_vendor_motorola_mt6765-common lineage-24.0 (XT2165-5 TONGA S3RQS32.20-42-10-9-12);
 # unlike the P copies they do not send ION_SYS_DMA_OP, which the 4.19 ion driver rejects
