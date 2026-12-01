@@ -495,8 +495,6 @@ vendor/lib/libgralloc_metadata.so|08feceeab4caa790152e95bd892be7bd43e8ab8d
 vendor/lib/libmpvr.so|bf4150a09f4417daf0b19a5cc15c8f2741632c82
 vendor/lib/libPVRMtkutils.so;DISABLE_DEPS|3ae7de672cbd3e6fc63085d5c3fd68578442b6d1
 vendor/lib/libsrv_um.so;DISABLE_DEPS|5e11202346fb8ba7f08f41f591e52bd9028c279d
-vendor/lib/mt6765/libdpframework.so;SYMLINK=vendor/lib/libdpframework.so|c7d32d072dba9f95097ec8dafcff0530c1751d3c
-vendor/lib/mt6765/libpq_prot.so;SYMLINK=vendor/lib/libpq_prot.so|fef4ea2bcf01606621e82396a93a32e251cb4b3d
 vendor/lib/vendor.mediatek.hardware.pq@2.0.so|92d178cb45e30f3efbe7a726e50a16dd7b3f4031
 vendor/lib64/egl/libEGL_mtk.so|51eaf9230793a34a71a0be67671af8a375bb13d7
 vendor/lib64/egl/libGLES_meow.so|dd4a5675b3926012fee06f3548d019e4c9231328
@@ -509,7 +507,7 @@ vendor/lib64/egl/libMEOW_trace.so|65ee12384cf707d8ec916816fb9da3866a37781b
 vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so;FIX_SONAME|dfbb1ced4477db3778f1bcbc637eb2ad4c800d2a
 vendor/lib64/hw/gralloc.rogue.so|803b42549048b318bbb641d415b1a710d1b0c738
 vendor/lib64/hw/hwcomposer.mt6765.so|73650c27630b5848fc9c140d4f51987ca86e3e99
-vendor/lib64/hw/vendor.mediatek.hardware.pq@2.12-impl.so|909824884de74af51e3ab81c711c6dbd7af643d2
+vendor/lib64/hw/vendor.mediatek.hardware.pq@2.12-impl.so|909824884de74af51e3ab81c711c6dbd7af643d2|819fbf3516e3f84fb6d50723c640038842d69dd9
 vendor/lib64/hw/vulkan.mt6765.so;FIX_SONAME|9674b9d3996f7fb81191e5cf0429fc2953f0ad69
 vendor/lib64/libcomposer_ext.so|3c4213b64d3f62579480363fbdc796d9a706b469
 vendor/lib64/libDefaultFpsActor.so|1f8063dbbdff83561f802903db3ea79ba5541219
@@ -528,7 +526,7 @@ vendor/lib64/libmpvr.so|08bad9e37bf4d5e4bd8b56e2c48bd726105250a0
 vendor/lib64/libNoFpsActor.so|1138531d44cb99e7806ebb02bd73ce45fd8cb6fc
 vendor/lib64/libOpenCL.so|e0b0c0d9005ce0ba92ec8e5596fdfc2f02df1d50
 vendor/lib64/libpixelflinger.so|e558a3b2ff4f3634996ba7e932212a6ea36b48b2
-vendor/lib64/libpq_cust.so|55f3bfb62ebfd39f7007d715bb8216ef08786534
+vendor/lib64/libpq_cust.so|55f3bfb62ebfd39f7007d715bb8216ef08786534|0ebde999488d2fd0e1110001fc30bc7dfef06229
 vendor/lib64/libpqframework.so|fbb6146da1e00e1153d9de739adc0fbe42efe496
 vendor/lib64/libpqparamparser.so|2e529609d74c61561a3e500ac05f857106d5c828
 vendor/lib64/libpqpconfig.so|d9cb714c0517e597d4f67342650f3306eda5b877
@@ -539,8 +537,16 @@ vendor/lib64/libsrv_um.so;DISABLE_DEPS|2d13625a5e79f21b2f3acb5d36298c217f0cf8e7
 vendor/lib64/libudf.so|66324571c3f69057b250bce3b0d58c386da0c25b
 vendor/lib64/libufwriter.so|9021d4e345ac52bad5e7fc0bf1d16beee3a4008d
 vendor/lib64/libusc.so|ef280977c93c3d2c94447a172a9b09a306f25ce7
-vendor/lib64/mt6765/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so|d70f078905364d70a294d73a36ab242799999249
-vendor/lib64/mt6765/libpq_prot.so;SYMLINK=vendor/lib64/libpq_prot.so|8b0769a5131787c575692df9e6c4fe0299e92c48
+# Graphics / camera / media - Realme R libdpframework and libpq_prot, the one
+# MDP framework for every user: the Motorola consumers allocate at least the R
+# object sizes and the R camera needs the R DpIspStream layout
+vendor/lib/libdpframework.so|1cc4f7d8a4d0cab9234954c72ccf581ba813cc86
+vendor/lib/libpq_prot.so|5b870737429c829c00e4a630e06bf35927c2753d
+vendor/lib64/libdpframework.so|d04ac301283baefa8879b54d1969ba54441143ad
+vendor/lib64/libpq_prot.so|a747810a2eac550205232c8a7dd1b401f40db611
+
+# Motorola libpq_prot only for the Motorola PQ HAL (SilkyBrightness, PQLoggingMechanism)
+vendor/lib64/libpq_prot_moto.so|fcfac54673c5b6e305ef119156bcae14978ddb30
 vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so|60f1095516826da13d42694f78cceb01521099f0
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so|6102271aadc8f7f2038ea06b6e20a7031c4750eb
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so|b1c36fa0c502b2ca2c6bb2740a1fc9c2d681314c
@@ -563,6 +569,8 @@ vendor/firmware/rgx.sh|59f7bb88bd036253aae1a6780c83da2a23dad8bb
 # Graphics - cereus P libdpframework, kept for the P codec and mms blobs
 vendor/lib/libdpframework.so:vendor/lib/libdpframework_p.so;FIX_SONAME
 vendor/lib64/libdpframework.so:vendor/lib64/libdpframework_p.so;FIX_SONAME
+vendor/lib/libpq_prot.so:vendor/lib/libpq_prot_p.so;FIX_SONAME
+vendor/lib64/libpq_prot.so:vendor/lib64/libpq_prot_p.so;FIX_SONAME
 
 # ION / BWC - from TheMuppets/proprietary_vendor_motorola_mt6765-common lineage-24.0 (XT2165-5 TONGA S3RQS32.20-42-10-9-12);
 # unlike the P copies they do not send ION_SYS_DMA_OP, which the 4.19 ion driver rejects

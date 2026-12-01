@@ -88,6 +88,20 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcamcust_cereus.so'),
     'vendor/lib64/libmtkcam_stdutils.so': blob_fixup()
         .add_needed('libshim_propertymap.so'),
+    (
+        'vendor/lib/libdpframework_p.so',
+        'vendor/lib64/libdpframework_p.so',
+    ): blob_fixup()
+        # The P MDP framework allocates the P libpq_prot objects
+        .replace_needed('libpq_prot.so', 'libpq_prot_p.so'),
+    'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.12-impl.so': blob_fixup()
+        # Needs the Motorola-only SilkyBrightness/PQLoggingMechanism; the R
+        # libpq_prot.so is the one libdpframework links
+        .replace_needed('libpq_prot.so', 'libpq_prot_moto.so'),
+    'vendor/lib64/libpq_cust.so': blob_fixup()
+        # Uses no symbol of either; keeps the R MDP framework out of the PQ HAL
+        .remove_needed('libdpframework.so')
+        .remove_needed('libpq_prot.so'),
     'vendor/lib64/libmtkcam_featurepolicy.so': blob_fixup()
         # The Realme HAL asks the Oplus ORMS client for scene hints and
         # null-checks it; drop the odm libraries for a stub that returns null
