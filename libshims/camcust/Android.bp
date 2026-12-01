@@ -15,6 +15,7 @@ soong_namespace {
 cc_library_shared {
     name: "libcamcust_cereus",
     srcs: [
+        "CamCalCereus.cpp",
         "CamCustCereus.cpp",
         "StaticMetadata.cpp",
     ],
