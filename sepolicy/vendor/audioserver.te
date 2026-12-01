@@ -1,0 +1,2 @@
+# ro.vendor.qti.va_aosp.support (system/media audio_config.h)
+get_prop(audioserver, vendor_audio_prop)

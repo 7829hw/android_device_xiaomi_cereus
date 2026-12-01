@@ -1,5 +1,3 @@
-# /data/gf_data (init.project.rc)
+# /data/gf_data (init.project.rc); gf_data_file is a core data type
 allow vendor_init gf_data_file:dir { create getattr setattr open read ioctl };
-
-# vendor.debug.ae_mgr_ccu.enable from vendor.prop (labelled mtk_emcamera_prop by vendor.debug.ae_mgr. prefix)
-set_prop(vendor_init, mtk_emcamera_prop)
+typeattribute vendor_init data_between_core_and_vendor_violators;

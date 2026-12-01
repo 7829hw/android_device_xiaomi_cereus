@@ -1,17 +1,9 @@
-# vtservice (system_ext) drives the VT HAL; the HAL passes it fast message
-# queues and calls back
-allow vtservice mtk_hal_videotelephony_hwservice:hwservice_manager find;
-binder_call(vtservice, vtservice_hidl)
-binder_call(vtservice_hidl, vtservice)
-allow vtservice vtservice_hidl:fd use;
-allow vtservice_hidl vtservice:fd use;
+# vtservice (system_ext) <-> vtservice_hidl binder/fd rules and the vilte/viwifi
+# prop reads come from device/mediatek/sepolicy_vndr
 
 # The VT data channel to the modem; nothing else opens it
 type ccci_imsdc_device, dev_type;
 allow vtservice ccci_imsdc_device:chr_file rw_file_perms;
-
-get_prop(vtservice, mtk_vilte_support_prop)
-get_prop(vtservice, mtk_viwifi_support_prop)
 
 # Unset vendor switches it probes fall back to vendor_default_prop
 dontaudit vtservice vendor_default_prop:file { getattr open read map };

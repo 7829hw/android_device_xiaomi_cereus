@@ -1,6 +1,0 @@
-# AIDL USB and USB gadget HALs (android.hardware.usb{,.gadget}-service.mediatek),
-# as in LineageOS device/mediatek/sepolicy_vndr lineage-24.0
-r_dir_file(mtk_hal_usb, sysfs_udc)
-allow mtk_hal_usb configfs:file create_file_perms;
-allow mtk_hal_usb configfs:dir create_dir_perms;
-allow mtk_hal_usb functionfs:dir { watch watch_reads };

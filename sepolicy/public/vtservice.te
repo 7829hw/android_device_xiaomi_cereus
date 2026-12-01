@@ -1,3 +1,0 @@
-# MediaTek VT service (system_ext/bin/vtservice); public so that the vendor
-# policy can let it reach vtservice_hidl
-type vtservice, domain;

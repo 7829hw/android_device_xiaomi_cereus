@@ -1,6 +1,5 @@
-# Boot mode and device tree checks, as for ccci_mdinit
-allow ccci_fsd proc_cmdline:file r_file_perms;
+# Boot mode and device tree checks, as for ccci_mdinit. read_fstab covers
+# /proc/cmdline and the gsi_metadata_file search denied at boot.
+read_fstab(ccci_fsd)
 allow ccci_fsd sysfs_dt_firmware_android:dir search;
 allow ccci_fsd sysfs_dt_firmware_android:file r_file_perms;
-
-get_prop(ccci_fsd, tel_switch_prop)

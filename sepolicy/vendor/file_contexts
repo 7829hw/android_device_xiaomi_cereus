@@ -1,34 +1,19 @@
 # Labels for ALPS vendor files and nodes not covered by device/mediatek/sepolicy_vndr
-/(system\/vendor|vendor)/bin/ipsec u:object_r:ipsec_exec:s0
-/(system\/vendor|vendor)/bin/charon u:object_r:charon_exec:s0
-/(system\/vendor|vendor)/bin/starter u:object_r:starter_exec:s0
-/vendor/lib(64)?/libgralloc_extra\.so u:object_r:same_process_hal_file:s0
-/data/vendor/ipsec(/.*)? u:object_r:wod_ipsec_conf_file:s0
-/dev/socket/wod_sim(/.*)? u:object_r:wod_sim_socket:s0
-/dev/socket/wod_dns(/.*)? u:object_r:wod_dns_socket:s0
-/dev/socket/wod_ipsec(/.*)? u:object_r:wod_ipsec_socket:s0
-/data/vendor/ipsec/wo(/.*)? u:object_r:wod_apn_conf_file:s0
-/dev/socket/wod_action(/.*)? u:object_r:wod_action_socket:s0
 /dev/socket/volte_imsa1(/.*)? u:object_r:volte_imsa1_socket:s0
-/dev/socket/volte_imsvt1(/.*)? u:object_r:volte_imsvt1_socket:s0
-/dev/goodix_fp u:object_r:fingerprint_device:s0
 /data/vendor/goodix(/.*)? u:object_r:fingerprint_vendor_data_file:s0
 /data/gf_data(/.*)? u:object_r:gf_data_file:s0
 
 # HALs whose stock labels do not cover the names we ship
 # No alternation: a plain path outranks the AOSP regex for the same file
-/vendor/bin/hw/android\.hardware\.audio\.service u:object_r:mtk_hal_audio_exec:s0
-/(vendor|system/vendor)/bin/hw/android\.hardware\.health-service\.mediatek u:object_r:hal_health_default_exec:s0
+/vendor/bin/hw/android\.hardware\.audio\.service u:object_r:hal_audio_default_exec:s0
 
 # Thermal HAL
 /vendor/bin/hw/android\.hardware\.thermal-service\.mediatek u:object_r:hal_thermal_default_exec:s0
-/vendor/bin/thermal_symlinks_mediatek                     u:object_r:thermal_symlinks_exec:s0
-/dev/thermal(/.*)?                                        u:object_r:thermal_link_device:s0
 
 # Widevine
 /vendor/bin/hw/android\.hardware\.drm-service\.widevine u:object_r:hal_drm_widevine_exec:s0
-/vendor/lib(64)?/hw/gralloc\.rogue\.so u:object_r:same_process_hal_file:s0
-/vendor/lib(64)?/libPVRMtkutils\.so u:object_r:same_process_hal_file:s0
+
+# AIDL USB, Bluetooth and the mtkpower 1.2 stub
 /vendor/bin/hw/android\.hardware\.usb-service\.mediatek u:object_r:mtk_hal_usb_exec:s0
 /vendor/bin/hw/android\.hardware\.usb\.gadget-service\.mediatek u:object_r:mtk_hal_usb_exec:s0
 /vendor/bin/hw/android\.hardware\.bluetooth-service\.mediatek u:object_r:mtk_hal_bluetooth_exec:s0
@@ -36,3 +21,79 @@
 
 # VT data channel (vtservice)
 /dev/ccci_imsdc    u:object_r:ccci_imsdc_device:s0
+
+# Partition nodes under the ALPS path. cereus sets no androidboot.boot_devices and
+# its fstab, init.mt6765.rc and ueventd.mt6765.rc use /dev/block/platform/bootdevice/by-name;
+# sepolicy_vndr labels only /dev/block/by-name and platform/mtk-msdc.0. Same labels as
+# base/vendor/file_contexts /dev/block/by-name/* so the result does not depend on which alias exists.
+/dev/block/platform/bootdevice/by-name/otp u:object_r:otp_part_block_device:s0
+/dev/block/platform/bootdevice/by-name/proinfo                          u:object_r:nvram_device:s0
+/dev/block/platform/bootdevice/by-name/nvram                            u:object_r:nvram_device:s0
+/dev/block/platform/bootdevice/by-name/nvdata                           u:object_r:nvdata_device:s0
+/dev/block/platform/bootdevice/by-name/md_sec                           u:object_r:md_sec_device:s0
+/dev/block/platform/bootdevice/by-name/frp                              u:object_r:frp_block_device:s0
+/dev/block/platform/bootdevice/by-name/expdb                            u:object_r:expdb_block_device:s0
+/dev/block/platform/bootdevice/by-name/misc2                            u:object_r:misc2_block_device:s0
+/dev/block/platform/bootdevice/by-name/para                             u:object_r:para_block_device:s0
+/dev/block/platform/bootdevice/by-name/misc                             u:object_r:misc_block_device:s0
+/dev/block/platform/bootdevice/by-name/seccfg                           u:object_r:seccfg_block_device:s0
+/dev/block/platform/bootdevice/by-name/secro                            u:object_r:secro_block_device:s0
+/dev/block/platform/bootdevice/by-name/userdata                         u:object_r:userdata_block_device:s0
+/dev/block/platform/bootdevice/by-name/cache                            u:object_r:cache_block_device:s0
+/dev/block/platform/bootdevice/by-name/recovery                         u:object_r:recovery_block_device:s0
+/dev/block/platform/bootdevice/by-name/protect1                         u:object_r:protect1_block_device:s0
+/dev/block/platform/bootdevice/by-name/protect2                         u:object_r:protect2_block_device:s0
+/dev/block/platform/bootdevice/by-name/keystore                         u:object_r:keystore_block_device:s0
+/dev/block/platform/bootdevice/by-name/persist                          u:object_r:persist_block_device:s0
+/dev/block/platform/bootdevice/by-name/metadata                         u:object_r:metadata_block_device:s0
+/dev/block/platform/bootdevice/by-name/nvcfg                            u:object_r:nvcfg_block_device:s0
+/dev/block/platform/bootdevice/by-name/sec1                             u:object_r:sec1_block_device:s0
+/dev/block/platform/bootdevice/by-name/boot_para                        u:object_r:boot_para_block_device:s0
+/dev/block/platform/bootdevice/by-name/mcf_ota(_[ab])?                  u:object_r:mcf_ota_block_device:s0
+/dev/block/platform/bootdevice/by-name/super                            u:object_r:super_block_device:s0
+/dev/block/platform/bootdevice/by-name/cam_vpu[1-3](_[ab])?             u:object_r:cam_vpu_block_device:s0
+/dev/block/platform/bootdevice/by-name/system(_[ab])?                   u:object_r:system_block_device:s0
+/dev/block/platform/bootdevice/by-name/boot(_[ab])?                     u:object_r:boot_block_device:s0
+/dev/block/platform/bootdevice/by-name/odm(_[ab])?                      u:object_r:odm_block_device:s0
+/dev/block/platform/bootdevice/by-name/oem(_[ab])?                      u:object_r:oem_block_device:s0
+/dev/block/platform/bootdevice/by-name/vendor(_[ab])?                   u:object_r:vendor_block_device:s0
+/dev/block/platform/bootdevice/by-name/lk(_[ab])?                       u:object_r:lk_block_device:s0
+/dev/block/platform/bootdevice/by-name/logo(_[ab])?                     u:object_r:logo_block_device:s0
+/dev/block/platform/bootdevice/by-name/odmdtbo(_[ab])?                  u:object_r:dtbo_block_device:s0
+/dev/block/platform/bootdevice/by-name/dtbo(_[ab])?                     u:object_r:dtbo_block_device:s0
+/dev/block/platform/bootdevice/by-name/tee([12]|_[ab])                  u:object_r:tee_block_device:s0
+/dev/block/platform/bootdevice/by-name/md1img(_[ab])?                   u:object_r:md_block_device:s0
+/dev/block/platform/bootdevice/by-name/md1dsp(_[ab])?                   u:object_r:dsp_block_device:s0
+/dev/block/platform/bootdevice/by-name/md1arm7(_[ab])?                  u:object_r:md_block_device:s0
+/dev/block/platform/bootdevice/by-name/md3img(_[ab])?                   u:object_r:md_block_device:s0
+/dev/block/platform/bootdevice/by-name/scp(_[ab])?                      u:object_r:scp_block_device:s0
+/dev/block/platform/bootdevice/by-name/sspm(_[ab])?                     u:object_r:sspm_block_device:s0
+/dev/block/platform/bootdevice/by-name/spmfw(_[ab])?                    u:object_r:spmfw_block_device:s0
+/dev/block/platform/bootdevice/by-name/mcupmfw(_[ab])?                  u:object_r:mcupmfw_block_device:s0
+/dev/block/platform/bootdevice/by-name/mcupm(_[ab])?                    u:object_r:mcupmfw_block_device:s0
+/dev/block/platform/bootdevice/by-name/loader_ext(_[ab])?               u:object_r:loader_ext_block_device:s0
+/dev/block/platform/bootdevice/by-name/vbmeta(_system|_vendor)?(_[ab])? u:object_r:vbmeta_block_device:s0
+/dev/block/platform/bootdevice/by-name/dpm.*                            u:object_r:dpm_block_device:s0
+/dev/block/platform/bootdevice/by-name/dpm(_[ab])?                      u:object_r:dpm_block_device:s0
+/dev/block/platform/bootdevice/by-name/audio_dsp(_[ab])?                u:object_r:audio_dsp_block_device:s0
+/dev/block/platform/bootdevice/by-name/gz([12]|_[ab])                   u:object_r:gz_block_device:s0
+/dev/block/platform/bootdevice/by-name/vendor_boot(_[ab])?              u:object_r:boot_block_device:s0
+/dev/block/platform/bootdevice/by-name/pi_img(_[ab])?                   u:object_r:pi_img_device:s0
+/dev/block/platform/bootdevice/by-name/apusys(_[ab])?                   u:object_r:apusys_device:s0
+/dev/block/platform/bootdevice/by-name/ccu(_[ab])?                      u:object_r:ccu_device:s0
+/dev/block/platform/bootdevice/by-name/gpueb(_[ab])?                    u:object_r:gpueb_device:s0
+/dev/block/platform/bootdevice/by-name/vcp(_[ab])?                      u:object_r:vcp_device:s0
+/dev/block/platform/bootdevice/by-name/mvpu_algo(_[ab])?                      u:object_r:mvpu_algo_device:s0
+/dev/block/platform/bootdevice/by-name/connsys_bt(_[ab])?               u:object_r:connsys_bt_block_device:s0
+/dev/block/platform/bootdevice/by-name/connsys_wifi(_[ab])?             u:object_r:connsys_wifi_block_device:s0
+/dev/block/platform/bootdevice/by-name/connsys_gnss(_[ab])?             u:object_r:connsys_gnss_block_device:s0
+/dev/block/platform/bootdevice/by-name/init_boot(_[ab])?                u:object_r:boot_block_device:s0
+/dev/block/platform/bootdevice/by-name/modem(_[ab])?                    u:object_r:md_block_device:s0
+/dev/block/platform/bootdevice/by-name/pvmfw(_[ab])?                    u:object_r:pvmfw_block_device:s0
+/dev/block/platform/bootdevice/by-name/rotfw(_[ab])?                    u:object_r:rotfw_block_device:s0
+/dev/block/platform/bootdevice/by-name/rot_boot_fw(_[ab])?              u:object_r:rotfw_block_device:s0
+/dev/block/platform/bootdevice/by-name/rot_boot_fmc(_[ab])?             u:object_r:rotfw_block_device:s0
+/dev/block/platform/bootdevice/by-name/ise(_[ab])?                      u:object_r:ise_block_device:s0
+/dev/block/platform/bootdevice/by-name/emiupfw(_[ab])?                  u:object_r:emiupfw_block_device:s0
+/dev/block/platform/bootdevice/by-name/md_udc u:object_r:metadata_block_device:s0
+/dev/block/platform/bootdevice/by-name/mrdump(/.*)? u:object_r:mrdump_device:s0

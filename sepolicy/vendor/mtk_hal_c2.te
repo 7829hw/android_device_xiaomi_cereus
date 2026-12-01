@@ -1,27 +1,10 @@
-# MediaTek C2 HAL (android.hardware.media.c2@1.2-mediatek); the base rules
-# and file labels come from device/mediatek/sepolicy_vndr
-
-# libbwc looks up /sys/bus/platform/drivers/emi_ctrl
-allow mtk_hal_c2 sysfs_bus:dir search;
-allow mtk_hal_c2 sysfs_emi_ctrl:dir search;
-
-get_prop(mtk_hal_c2, mtk_venc_h264_showlog_prop)
-get_prop(mtk_hal_c2, vendor_vt_prop)
+# MediaTek C2 HAL (android.hardware.media.c2@1.2-mediatek); the base rules,
+# file labels, EMI (sysfs_emi_ctrl_concurrency_scenario) and vendor_mtk_* prop
+# reads come from device/mediatek/sepolicy_vndr
 
 # libvcodecdrv takes MTK perf locks through libpowerhalwrap
 allow mtk_hal_c2 mtk_hal_power_hwservice:hwservice_manager find;
-binder_call(mtk_hal_c2, mtk_hal_power)
 
 # Unset MTK debug switches fall back to default_prop, which vendor
 # domains may not read
 dontaudit mtk_hal_c2 default_prop:file { getattr open read map };
-
-# The MTK codec libraries read vendor.mtk.* switches
-get_prop(mtk_hal_c2, mtk_default_prop)
-
-# libbwc sets the EMI concurrency scenario while encoding/decoding
-allow mtk_hal_c2 sysfs_emi_ctrl:file rw_file_perms;
-
-# The MTK codec and PQ libraries read their log and PQ switches
-get_prop(mtk_hal_c2, mtk_omx_log_prop)
-get_prop(mtk_hal_c2, mtk_pq_ro_prop)
