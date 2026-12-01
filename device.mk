@@ -45,6 +45,11 @@ PRODUCT_COPY_FILES += \
 # the build cannot tell from the 4.19 version number.
 PRODUCT_ENABLE_UFFD_GC := true
 
+# IMS VT: vtservice (system_ext) needs these from the platform
+PRODUCT_PACKAGES += \
+    libaudioclient_shim \
+    libhidltransport
+
 # Audio
 PRODUCT_PACKAGES += \
     android.hardware.audio.effect@7.0-impl \

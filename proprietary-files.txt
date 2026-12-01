@@ -635,13 +635,30 @@ vendor/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta
 # Lights
 vendor/lib64/librgbwlightsensor.so
 
-# Video telephony - cereus P (vtservice_hidl and its HAL; not part of the codec switch)
+# Video telephony - Motorola mt6765-common: vtservice_hidl and its HAL, and
+# the system_ext vtservice (from Honor SER-LGRP7 10.0.0.517), which takes the
+# VT messages that mtkfusionrild queues for it
 vendor/bin/hw/vtservice_hidl
 vendor/etc/init/init.vtservice_hidl.rc
-vendor/lib/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
-vendor/lib/vendor.mediatek.hardware.videotelephony@1.0.so
 vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
-vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
+vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
+system_ext/bin/vtservice|b83db1605fa4cc395789b38319ac2973ec3255be
+system_ext/etc/init/init.vtservice.rc|50a2249906edc06059b443513db47a2ddc0490dc
+system_ext/lib64/libcomutils.so|2c8876db587cc499d467a76a92a27ae41da36f84
+system_ext/lib64/libimsma.so|018d3443c3ab6a47a3a49ed968bf6da4c8003977|f50dd881ddb13baa8c7c5a81f0cf284485f20188
+system_ext/lib64/libimsma_adapt.so|3d6482cf98ef68ecb67825f4ed7a1c992e255bf4
+system_ext/lib64/libimsma_rtp.so|584efde6fcf53b214f6fafbb9b44fa0413775bee
+system_ext/lib64/libimsma_socketwrapper.so|7c6593afecdb76561aff4db1637d49e5b6eeef48
+system_ext/lib64/libmtk_vt_service.so|d76745aaa4d346f18ec8b07d76ddc42fc4b285ae
+system_ext/lib64/libmtk_vt_wrapper.so|84c8abf9947b589bdaf2b6ecb028c6f539f99b9f
+system_ext/lib64/libsignal.so|14cb9da6c4f4371f738744374d10f6e6a2c54cb7
+system_ext/lib64/libsink.so:system_ext/lib64/libsink-mtk.so;FIX_SONAME|98e122ada3f9a8ecc551572a649a66f52bbb7cd6|436d8464ce32103a3cf39f42ce701610e67fdee1
+system_ext/lib64/libsource.so|56f600d4f417d9085596bec5fc3b081c2bb2730a
+system_ext/lib64/libvcodec_cap.so|42fdbceecca0d9dab0d194865f7e3788521efb5b
+system_ext/lib64/libvcodec_capenc.so|1dd51bcb3b2d5c156ea0e7076bec3653f0ba3419
+system_ext/lib64/libvt_avsync.so|3d227ec63efff654e691c3b8f1b6c0c6a770edc9
+system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so|b1d31479c1c98d323d330c366b963b0e69200cd2
+system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so|f9b301ba04b933c6b5318c46fbcd7a03bc70aa91
 
 # Media (C2) - Motorola mt6765-common C2 HAL (32-bit, as there), originally from
 # iku A25 SP1A.210812.016 mp1V15240; taken already fixed up

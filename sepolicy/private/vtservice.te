@@ -1,0 +1,17 @@
+typeattribute vtservice coredomain;
+
+type vtservice_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(vtservice)
+
+binder_use(vtservice)
+binder_service(vtservice)
+add_service(vtservice, vtservice_service)
+hwbinder_use(vtservice)
+
+# VT media over the IMS PDN
+net_domain(vtservice)
+allow vtservice self:global_capability_class_set { net_admin net_raw };
+
+# HIDL client of vtservice_hidl; it asks for the AIDL HAL first
+get_prop(vtservice, hwservicemanager_prop)
+dontaudit vtservice default_android_service:service_manager find;
