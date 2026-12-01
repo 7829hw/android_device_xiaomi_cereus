@@ -95,6 +95,10 @@ blob_fixups: blob_fixups_user_type = {
         # The Realme sensor list knows only the Oplus pascal sensors; the
         # shim puts the cereus ones in and exports their static metadata
         .add_needed('libcamcust_cereus.so'),
+    'vendor/lib64/libcam.hal3a.v3.so': blob_fixup()
+        .binary_regex_replace(b'_ZN8PDBufMgr14createInstanceER12SPDProfile_t',
+                              b'_ZN8PDBufMgr14cereusInstanceER12SPDProfile_t')
+        .add_needed('libcamcust_cereus.so'),
     'vendor/lib64/libfeatureiodrv_mem.so': blob_fixup()
         # CamCalDrv gets module calibration only through GetCameraCalData();
         # the Realme layouts cannot match the cereus modules, so take it

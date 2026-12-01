@@ -125,6 +125,22 @@ extern "C" SensorInitEntry SensorList[];
 extern "C" SensorInitEntry SensorLis_RIOD[];
 extern "C" LensInitEntry LensList_main[];
 
+// libcameracustom.so PD tables: PDList_main is 32 {SensorId, PD buffer type}
+// pairs, ended by the first SensorId 0.
+struct PDListEntry {
+    uint32_t sensorId;
+    uint32_t pdBufType;
+};
+constexpr size_t kPDListSlots = 32;
+extern "C" PDListEntry PDList_main[];
+
+struct SPDProfile_t;
+class PDBufMgr;
+// PDBufMgr::createInstance(SPDProfile_t&) and PD_OV12A10MIPIRAW::getInstance()
+extern PDBufMgr* rCreateInstance(SPDProfile_t& profile) __asm__(
+        "_ZN8PDBufMgr14createInstanceER12SPDProfile_t");
+extern PDBufMgr* ov12a10GetInstance() __asm__("_ZN17PD_OV12A10MIPIRAW11getInstanceEv");
+
 namespace {
 
 using cereus::camcust::kLensListSlots;
@@ -240,7 +256,35 @@ __attribute__((constructor)) void registerCereusSensors() {
     }
     if (!lensFound) ALOGE("no DW9714AF lens entry for sensor 0x1241");
 
+    // PDAF: the R list knows only the Realme sensors; P lists the OV12A10
+    // with EPDBUF_PDO (4), which PDMgr::start() needs to turn PDAF on
+    size_t pd = 0;
+    while (pd < kPDListSlots && PDList_main[pd].sensorId != 0 &&
+           PDList_main[pd].sensorId != 0x1241)
+        pd++;
+    if (pd < kPDListSlots) {
+        PDList_main[pd] = {0x1241, 0x4};
+    } else {
+        ALOGE("PDList_main is full, PDAF stays off for sensor 0x1241");
+    }
+
     ALOGI("registered %zu cereus sensors", sizeof(kSensors) / sizeof(kSensors[0]));
 }
 
 }  // namespace
+
+// libcam.hal3a.v3.so calls this in place of PDBufMgr::createInstance (the
+// blob fixup renames the import). The R createInstance maps only the Realme
+// sensors to their PD buffer classes; R also has the OV12A10 class, which
+// does what the P cereus one did.
+extern "C" PDBufMgr* _ZN8PDBufMgr14cereusInstanceER12SPDProfile_t(SPDProfile_t& profile) {
+    const uint32_t sensorId = reinterpret_cast<const uint32_t*>(&profile)[1];
+    if (sensorId != 0x1241) return rCreateInstance(profile);
+
+    PDBufMgr* mgr = ov12a10GetInstance();
+    if (mgr == nullptr) return nullptr;
+    // vtable slot 0: bool IsSupport(SPDProfile_t&)
+    using IsSupport = int (*)(PDBufMgr*, SPDProfile_t&);
+    IsSupport isSupport = (*reinterpret_cast<IsSupport**>(mgr))[0];
+    return isSupport(mgr, profile) ? mgr : nullptr;
+}
