@@ -40,10 +40,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/apns-conf.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/apns-conf.xml
 
 # ART
-# The 4.9 kernel has no userfaultfd, so the runtime falls back to the CC
-# collector. Build the boot image and preopt for it as well, otherwise the
-# device recompiles the boot image and rejects every preopted app.
-PRODUCT_ENABLE_UFFD_GC := false
+# The 4.19 kernel has userfaultfd with MREMAP_DONTUNMAP on shmem and
+# UFFD_FEATURE_SIGBUS, which the CMC collector needs. Say so explicitly:
+# the build cannot tell from the 4.19 version number.
+PRODUCT_ENABLE_UFFD_GC := true
 
 # Audio
 PRODUCT_PACKAGES += \
