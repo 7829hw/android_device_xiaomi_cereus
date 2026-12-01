@@ -355,14 +355,4 @@
         </interface>
         <fqname>@1.0::IVideoTelephony/default</fqname>
     </hal>
-    <hal format="hidl">
-        <name>vendor.microtrust.hardware.capi</name>
-        <transport>hwbinder</transport>
-        <version>2.0</version>
-        <interface>
-            <name>IClientApiDevice</name>
-            <instance>default</instance>
-        </interface>
-        <fqname>@2.0::IClientApiDevice/default</fqname>
-    </hal>
 </manifest>

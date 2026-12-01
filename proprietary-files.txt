@@ -610,11 +610,9 @@ vendor/lib64/libion_ulit.so|cb700d8524c752d65629ac956ecf182d19f6e9d2
 
 # Keymaster / Gatekeeper / TEE (Microtrust)
 vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service
-vendor/bin/hw/vendor.microtrust.hardware.capi@2.0-service
 vendor/bin/teei_daemon
 vendor/etc/init/microtrust.rc
 vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc
-vendor/etc/init/vendor.microtrust.hardware.capi@2.0-service.rc
 vendor/lib/libthha.so
 vendor/lib64/hw/gatekeeper.mt6765.so
 vendor/lib64/hw/keystore.mt6765.so
@@ -624,11 +622,9 @@ vendor/lib64/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-impl.so
 vendor/lib64/libTEECommon.so
 vendor/lib64/libimsg_log.so
 vendor/lib64/libkmsetkey.so
-vendor/lib64/libmtee.so
 vendor/lib64/libthha.so
 vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.0.so
 vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.1.so
-vendor/lib64/vendor.microtrust.hardware.capi@2.0.so
 vendor/thh/ta/7778c03fc30c4dd0a319ea29643d4d4b.ta
 vendor/thh/ta/8888c03fc30c4dd0a319ea29643d4d4b.ta
 vendor/thh/ta/c09c9c5daa504b78b0e46eda61556c3a.ta
