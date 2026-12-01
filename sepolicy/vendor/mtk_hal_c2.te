@@ -18,3 +18,10 @@ dontaudit mtk_hal_c2 default_prop:file { getattr open read map };
 
 # The MTK codec libraries read vendor.mtk.* switches
 get_prop(mtk_hal_c2, mtk_default_prop)
+
+# libbwc sets the EMI concurrency scenario while encoding/decoding
+allow mtk_hal_c2 sysfs_emi_ctrl:file rw_file_perms;
+
+# The MTK codec and PQ libraries read their log and PQ switches
+get_prop(mtk_hal_c2, mtk_omx_log_prop)
+get_prop(mtk_hal_c2, mtk_pq_ro_prop)

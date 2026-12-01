@@ -14,3 +14,6 @@ ro.vendor.qti.va_aosp.support u:object_r:vendor_audio_prop:s0
 # Thermal HAL
 vendor.thermal.link_ready u:object_r:vendor_thermal_prop:s0 exact bool
 vendor.thermal.config     u:object_r:vendor_thermal_prop:s0 exact string
+
+# Set by the R camera HAL (built for an Oplus device)
+vendor.oppo.camera.       u:object_r:vendor_oppo_camera_prop:s0
