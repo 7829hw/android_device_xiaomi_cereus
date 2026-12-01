@@ -102,6 +102,12 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         # The R camera stack needs the R libdpframework (DpIspStream layout)
         .replace_needed('libdpframework.so', 'libdpframework_r.so'),
+    'vendor/lib64/libJpgEncPipe.so': blob_fixup()
+        # Lock the video codec block as the JPEG encoder (VCODEC driver type
+        # 23 in this kernel) rather than 25, the HEVC decoder, which routes
+        # the shared VCODEC_SEL away from the JPEG encoder
+        .binary_regex_replace(b'\x35\x03\x80\x52', b'\xf5\x02\x80\x52')
+        .binary_regex_replace(b'\x36\x03\x80\x52', b'\xf6\x02\x80\x52'),
     'vendor/lib64/libmtkcam_featurepolicy.so': blob_fixup()
         # The Realme HAL asks the Oplus ORMS client for scene hints and
         # null-checks it; drop the odm libraries for a stub that returns null
