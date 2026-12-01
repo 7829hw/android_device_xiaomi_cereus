@@ -1,3 +1,8 @@
 # libmtk-ril.so reads ril.cdma.inecmmode; radio_cdma_ecm_prop is
 # system_internal and may not be granted to vendor domains
 dontaudit hal_telephony_server radio_cdma_ecm_prop:file { getattr open read map };
+
+# libmtk-ril.so reads ro.vendor.mtk_gwsd_support and persist.vendor.logmuch, which
+# sepolicy_vndr labels system_internal (system_ext private); both are unset on cereus
+dontaudit hal_telephony_server system_mtk_gwsd_prop:file { getattr open read map };
+dontaudit hal_telephony_server system_mtk_logmuch_prop:file { getattr open read map };

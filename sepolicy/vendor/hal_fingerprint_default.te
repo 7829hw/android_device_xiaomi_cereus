@@ -18,3 +18,7 @@ set_prop(hal_fingerprint_default, vendor_fingerprint_prop)
 
 # IGoodixFingerprintDaemon is not in the VINTF manifest and has no client
 dontaudit hal_fingerprint_default default_android_hwservice:hwservice_manager find;
+
+# libgf_hal.so gf_sec_ptrace_self(): ptrace(PTRACE_TRACEME) anti-debug; failure is only
+# logged. Must not succeed (init would become the HAL tracer).
+dontaudit init hal_fingerprint_default:process ptrace;

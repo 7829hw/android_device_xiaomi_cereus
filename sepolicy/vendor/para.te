@@ -1,0 +1,6 @@
+# para doubles as /misc (fstab.mt6765). Platform misctrl/kcmdlinectrl (base_system)
+# stat it via fstab and fail; they must not write misc_control/kcmdline data
+# (misctrl_main.cpp rewrites the misc_control message unconditionally) into MTK
+# para (sysenv area used by ccci_mdinit/mtkfusionrild via libsysenv). OTA/BCB users
+# (init, uncrypt, update_engine, fastbootd) are allowed by sepolicy_vndr.
+dontaudit coredomain para_block_device:blk_file getattr;

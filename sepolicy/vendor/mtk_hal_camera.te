@@ -7,3 +7,12 @@ get_prop(mtk_hal_camera, zygote_config_prop)
 
 # The R camera HAL records its project and operation mode in vendor.oppo.camera.*
 set_prop(mtk_hal_camera, vendor_oppo_camera_prop)
+
+# The R camera HAL looks up sensor SN and stereo calibration files under
+# /mnt/vendor/persist (persist, mmcblk0p12), as on Motorola mt6765-common
+allow mtk_hal_camera persist_data_file:dir search;
+# The Realme R HAL also tries to create its sensor serial cache in the persist
+# root; keep the factory data partition read-only for it.
+dontaudit mtk_hal_camera persist_data_file:dir { write add_name };
+# It also reads Oppo system properties (ro.separate.soft, ro.oppo.market.name...)
+dontaudit mtk_hal_camera system_prop:file read;

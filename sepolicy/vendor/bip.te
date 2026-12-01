@@ -1,0 +1,3 @@
+# bip (STK BIP) falls back to the legacy net.dns1/net.dns2 properties, which are
+# never set on current Android; reading net_dns_prop is neverallowed (domain.te)
+dontaudit bip net_dns_prop:file { getattr open read map };

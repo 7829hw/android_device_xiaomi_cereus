@@ -1,0 +1,3 @@
+# f2fs-tools zoned probe (libf2fs_zoned.c get_sysfs_path) walks mmcblk0 sysfs; on
+# EACCES it falls back to F2FS_ZONED_NONE, which is correct for eMMC.
+dontaudit fsck sysfs_devices_block:dir search;

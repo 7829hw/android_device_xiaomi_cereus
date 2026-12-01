@@ -1,0 +1,4 @@
+# The Motorola mnld probes ro.logsystem.usertype, ro.product.is_prc and init.speed
+# (strings vendor/bin/mnld), which cereus never sets; unlabelled they fall back to
+# default_prop, which vendor domains may not read, and mnld uses its defaults
+dontaudit mnld default_prop:file { getattr open read map };

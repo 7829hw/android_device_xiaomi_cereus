@@ -7,6 +7,10 @@ PRODUCT_PRODUCT_PROPERTIES  += \
    ro.config.system_vol_steps=15 \
    ro.config.ring_notification_vol_steps=15
 
+# Bluetooth
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.device_id.vendor_id=0x0046
+
 # BPF
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.bpf.kver_override=5.10.239
