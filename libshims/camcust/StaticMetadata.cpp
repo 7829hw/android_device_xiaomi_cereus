@@ -14,6 +14,9 @@
  * recovered from its disassembly. The aux sensor exports carry its shorter
  * 4.19 driver name (CEREUS_S5K5E8YXAUX_MIPI_RAW) and the content of the P
  * CEREUS_S5K5E8YXAUX_OFILM_MIPI_RAW functions.
+ *
+ * The only hand-written entries are the ones marked "not from P" below;
+ * carry them over when the file is generated again.
  */
 
 #include "IMetadata.h"
@@ -65,8 +68,17 @@ constructCustStaticMetadata_PLATFORM_LENS_SENSOR_DRVNAME_CEREUS_OV12A10_OFILM_MI
 extern "C" int
 constructCustStaticMetadata_PLATFORM_MODULE_SENSOR_DRVNAME_CEREUS_OV12A10_OFILM_MIPI_RAW(
         IMetadata& meta, const void* /*info*/) {
+    // Not from P: ANDROID_CONTROL_AF_AVAILABLE_MODES = OFF, AUTO, MACRO,
+    // CONTINUOUS_VIDEO, CONTINUOUS_PICTURE. The P content leaves it to the
+    // R default (COMMON_CONTROL_AF_COMMON, {OFF}). R
+    // HalSensorList::buildStaticInfo() writes the same list, together with
+    // ANDROID_CONTROL_MAX_REGIONS = {1, 1, 1}, after all the custom
+    // functions whenever ANDROID_LENS_INFO_MINIMUM_FOCUS_DISTANCE is not 0
+    // (it is 20 diopters in the LENS export), so this entry only makes that
+    // explicit; it does not change what the framework sees.
     // clang-format off
-    return addEntry<unsigned char>(meta, 0x10019,
+    return addEntry<unsigned char>(meta, 0x10017, {0, 1, 2, 3, 4})
+        && addEntry<unsigned char>(meta, 0x10019,
             {
                 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18
             })

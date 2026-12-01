@@ -25,11 +25,13 @@
  *  - lets the existing OV12A10 lens entry (DW9714AF) match whatever lens ID
  *    the module calibration reports.
  * The static metadata of the sensors is in StaticMetadata.cpp. It is the
- * cereus P content, which has no AF tags: the OV12A10 MODULE export leaves
- * ANDROID_CONTROL_AF_AVAILABLE_MODES (0x10017) at the R default {OFF} and
- * has no vendor tag 0x80120007, which R pascal_ov13b10 sets to {2000, 9000}.
- * Both need adding once the lens driver works, or camera 0 stays
- * fixed-focus to the framework.
+ * cereus P content. Camera 0 is still advertised with autofocus: R
+ * libcam.halsensor sets ANDROID_CONTROL_AF_AVAILABLE_MODES and
+ * ANDROID_CONTROL_MAX_REGIONS itself for any sensor whose lens has a
+ * minimum focus distance, and the OV12A10 MODULE export also lists the AF
+ * modes. The lens NVRAM default still comes from the R generic
+ * DW9714AF_getDefaultData, not from the cereus P
+ * CEREUS_DW9714AF_OFILM_getDefaultData.
  *
  * All offsets below were taken from the disassembly of the RMX2185 blobs
  * (libcameracustom.so sha1 470ef80c66720d6cd7feb7a5476d23e4b1cf178f); the
@@ -224,9 +226,9 @@ __attribute__((constructor)) void registerCereusSensors() {
     // only if its LensId is 0 or the lens ID read from the module
     // calibration; 0 accepts any. With it the AF path is active as soon as
     // the sensor is: hal3a opens /dev/MAINAF and sends AFIOC_S_SETDRVNAME
-    // "DW9714AF". The kernel must register the cereus DW9714 OFILM driver
-    // under that name; until it does, the generic MTK DW9714AF driver
-    // (lens/mtk/main/main_lens.c) answers, whose register protocol differs.
+    // "DW9714AF". The kernel answers it with the cereus DW9714 OFILM driver
+    // when built with CONFIG_MTK_LENS_CEREUS_DW9714AF; otherwise the generic
+    // MTK DW9714AF driver does, whose init sequence and timing differ.
     bool lensFound = false;
     for (size_t i = 0; i < kLensListSlots; i++) {
         LensInitEntry& l = LensList_main[i];
