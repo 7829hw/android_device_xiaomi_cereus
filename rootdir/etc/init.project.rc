@@ -38,7 +38,7 @@ on post-fs-data
     chown system system /dev/spm
 
     chown system system /dev/goodix_fp
-    chmod 0644 /dev/goodix_fp
+    chmod 0660 /dev/goodix_fp
 
     # Goodix fingerprint statistics (path hardcoded in libgf_hal.so)
     mkdir /data/gf_data 0700 system system
