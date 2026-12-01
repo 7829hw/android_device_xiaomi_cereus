@@ -18,9 +18,6 @@ on post-fs-data
 # GPS
     mkdir /data/vendor/gps 0770 gps system
 
-# GPS EMI
-    chmod 666 /dev/gps_emi
-
 # WiFi
     mkdir /data/vendor/wifi 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
@@ -34,6 +31,9 @@ on post-fs-data
 # Connectivity related device nodes & configuration (end)
 #
 
+# gps_drv creates /dev/stpgps and /dev/gps_emi; it needs WMT up first
+on property:vendor.connsys.driver.ready=yes
+    insmod /vendor/lib/modules/gps_drv.ko
 
 on boot
 
@@ -44,15 +44,9 @@ on boot
 service mnld /vendor/bin/mnld
     class main
     user gps
+    capabilities WAKE_ALARM
     group gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock
     socket mnld stream 660 gps system
-
-# GPS Debug Process
-service lbs_dbg /system/bin/lbs_dbg
-    class main
-    user system
-    group gps inet misc sdcard_rw sdcard_r media_rw system radio
-    socket lbs_dbg stream 660 gps system
 
 #service BGW /vendor/bin/BGW
 #    user system

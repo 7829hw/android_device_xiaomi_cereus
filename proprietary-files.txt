@@ -431,16 +431,62 @@ vendor/firmware/soc1_0_ram_bt_1_1_hdr.bin|b3ee7d786b61456141dc5aea9ebfa3de1cd5e0
 vendor/firmware/soc1_0_ram_mcu_1_1_hdr.bin
 vendor/firmware/soc1_0_ram_wifi_1_1_hdr.bin
 
-# GNSS
-vendor/bin/hw/android.hardware.gnss@2.0-service-mediatek
-vendor/bin/lbs_hidl_service
-vendor/bin/mnld
-vendor/bin/mtk_agpsd
-vendor/etc/agps_profiles_conf2.xml
-vendor/etc/init/android.hardware.gnss@2.0-service-mediatek.rc
-vendor/etc/init/init.gps_drv.rc
-vendor/etc/init/lbs_hidl_service.rc
-vendor/etc/init/mtk_agpsd_p.rc
+# GNSS - from TheMuppets/proprietary_vendor_motorola_mt6765-common lineage-24.0
+# (XT2165-5 TONGA S3RQS32.20-42-10-9-12), already fixed up there: the AIDL HAL with
+# HIDL 2.1 and a 64-bit mnld/mtk_agpsd; the P set only has HIDL gnss@2.0
+vendor/bin/hw/android.hardware.gnss-service.mediatek|fa78a5b50dd346d4c95f998e1d5a82389a8bf8e5
+vendor/bin/lbs_hidl_service|6840172a66297f6fac5edf087a33d79d14478863
+vendor/bin/mnld|a4c98652f955f3ef4a4abacbcb0a6c9575929891
+vendor/bin/mtk_agpsd|9f77407eaec615a1e54181ced76ce886b877c78a
+vendor/etc/gnss/agps_profiles_conf2.xml|ca4b98cdc087420741f99fa3f900a2a97b6622f5
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_ATnT_Mexico.xml|59a8a5b539806937731268a00b84d29f56382859
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_ATnT_US.xml|1074635add46aa89d3ed91d3651e04bbc008fa87
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Bell_Mobility.xml|fa3fb5e9645fbf20690b0236222c5c7997ec3a41
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Blue_Wireless.xml|3b39fa245c0a14d3b45f40f76982ce421d1c0d7c
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Boost_Mobile.xml|68266f02221397b48e626e4cfa04985db681103b
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_C_Spire_NL.xml|b7cacdb2a6d048a1b6f160008bfa47e2fd0dcebc
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_C_Spire_US.xml|2fe5a58ee3ffe475dcfc68b30d3e64511730c328
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Carolina_West_Wireless.xml|63e940991458afa727465f37f86a69ce0e307d7a
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Claro_Peru.xml|d006d22bfcdc11f39b2bf4fc1249e1ad5b531515
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Dish.xml|7c30d720b77c0cdc207279a2b408d402b969e717
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Entel_Peru.xml|df25cf40df0669c2ab17204dce6a6dd7d8d31f13
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_FirstNet.xml|f40acc4d53e68ddd2bb664627ffa7ccecb7713b8
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Inland_Cellular.xml|ce43c8617fc49e254c029f06711f32d05dbaaaa3
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_KDDI.xml|7f0e339026d3be28fbfa643804f2f083634e0771
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_MobileNation.xml|3600bfd591970b0526a1ba963c085d932ed75a42
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Movistar_Argentina.xml|2d10f90486c5ce89243f408d9c5dfb4ca43d8657
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Movistar_Peru.xml|4cf6c89113575921303f42ff48f01e9314f6b418
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_NexTech_Ota.xml|61542f1c136fcd325004c9d32fd43e9067d17410
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Nextel_Communications.xml|2162094efde48f39e3dc530e74a57a338b955ce2
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_No_Carrier_ID_LPP_Profile_11.xml|ad200ed51e8cb1c7f94bf4208273d95a6c3b29ee
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_No_Carrier_ID_LPP_Profile_7.xml|3628d7f499beb567a5cbb9ab10db27a2e4ae3cea
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_nTelos.xml|f813d4b8e451dd4b478be06292f41651f34e34b4
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Pine_Belt.xml|6205475601463a9a849ca829f98d8fc205513f84
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_PTCI.xml|a8621c4cdfbb5862be5cb5e5ca810de0812ce83f
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_SK_Telecom.xml|3a7accad589121c5b2ff99ef2f1d9fa8252f3261
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_SoftBank.xml|947ebeb7260082bd3be16b91984558ab87cf0310
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Sprint.xml|ee4a074a715ca3fb9d5190c670e7c6fa91e195f9
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_T-Mobile_US.xml|4931ccb40bae5ce7e3854863cf2b84d66f48c4f7
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_TELUS_Mobility.xml|37af58cbe5043d2c6c4f463bc293d343b6749ce8
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Test_SIM1.xml|e4c512e42b447f52b408b0bc305dbcf048a77eec
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Test_SIM2.xml|0f0d856c9b66c836f08f919a5e8a6a1e806c0d68
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_USC.xml|f5110cddde5d49b50b38062c0619095cf3f4c364
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Verizon_Wireless.xml|cc9e0f1a263025694a958229108bb6ef440b0b11
+vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Virgin_Mobile.xml|9807fa703a29f4d993382d7f29919932083293c5
+vendor/etc/init/android.hardware.gnss-service.mediatek.rc|d9d7daeb61307a24adf968e9af98dc3bbdfe7ce9
+vendor/etc/init/lbs_hidl_service.rc|fb88d4559374ae12dc8a9513189b6c6ff1a33bde|24f225dcd4c0afed3d563116182586dc223e40e1
+vendor/etc/init/mtk_agpsd_p.rc|305c5521d2e9a4d4be7abcc211611b984a0a44d9
+vendor/etc/vintf/manifest/gnss-mtk.xml|e19abcdc7c5c7d8ef8db53ade530833eece03bfe
+vendor/etc/vintf/manifest/gnss@2.1-service.xml|f117bfa36d888bad1a015c7e255aa0c7abf2e827
+vendor/etc/vintf/manifest/lbs_hidl_service@1.0.xml|8e4fe877b9a90d01bed7d2376a8165a7d6e5d4ed
+vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so|fa6f5f9b663972d0a0563474a96f5d46e39f5196
+vendor/lib64/hw/android.hardware.gnss@2.1-impl-mediatek.so|6a3b6495c264fa3dd911d721a336b71071bf6dbf
+vendor/lib64/hw/gps.default.so|fb90b240a5df9721defc6212a3031361cb67186e
+vendor/lib64/lbs_hidl_service-impl.so|cf160b6fae69f4e3e2f8ff30d85d3261b014bfa4
+vendor/lib64/libDR.so|8e4d53c95de7fd162f04de158913c728777dcf67
+vendor/lib64/libmnl_mtk.so|dc5196ecc34198cef33e5d6efed91dd22fc4e6fb
+
+# GNSS - cereus P SUPL certificates and SLP config, still read by the Motorola mtk_agpsd
 vendor/etc/security/cacerts_supl/111e6273.0
 vendor/etc/security/cacerts_supl/3ad48a91.0
 vendor/etc/security/cacerts_supl/7651b327.0
@@ -465,13 +511,6 @@ vendor/etc/security/cacerts_supl/lab/c9dbfc2e.0
 vendor/etc/security/cacerts_supl/lab/ed7b215e.0
 vendor/etc/security/cacerts_supl/lab/ef4b31e6.0
 vendor/etc/slp_conf
-vendor/lib/libDR.so
-vendor/lib/libgeofence.so
-vendor/lib/libmnl.so:vendor/lib/libmnl_mtk.so;FIX_SONAME
-vendor/lib64/hw/android.hardware.gnss@2.0-impl-mediatek.so
-vendor/lib64/hw/flp.default.so
-vendor/lib64/hw/gps.default.so
-vendor/lib64/lbs_hidl_service-impl.so
 
 # Graphics (PowerVR GE8320, DDK 1.13@5776728) - from TheMuppets/proprietary_vendor_motorola_mt6765-common
 # lineage-24.0 (XT2165-5 TONGA S3RQS32.20-42-10-9-12), already fixed up there; GLES is 64-bit only

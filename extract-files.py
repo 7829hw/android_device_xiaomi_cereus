@@ -39,10 +39,6 @@ blob_fixups: blob_fixups_user_type = {
         # on demand, so start it with its class instead
         .regex_replace(r'(?m)^\s*(interface vendor\.mediatek\.|disabled|oneshot).*\n', '')
         .regex_replace(r'([^\n])\Z', '\\1\n'),
-    'vendor/bin/mnld': blob_fixup()
-        # The MediaTek GNSS library, not external/libmnl
-        .replace_needed('libmnl.so', 'libmnl_mtk.so')
-        .add_needed('libshim_sensors.so'),
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         # Bind libbinder/libhidlbase to AOSP libutils instead of the old
         # String16 copies in libmtkutils, which librilfusion loads first
