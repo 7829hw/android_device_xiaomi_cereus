@@ -391,9 +391,9 @@ bluetooth.profile.sap.server.enabled=true
 # USB
 vendor.usb.controller=musb-hdrc
 
-# Camera: the 4.19 /dev/ccu lacks three ioctls the Realme R lib3a.ccudrv uses and
-# no libccu firmware is shipped, so keep AE on the CPU
-vendor.debug.ae_mgr_ccu.enable=0
+# Camera: run AE on the CCU (lib3a.ccuif leaves the CCU off unless asked)
+vendor.debug.ccu_mgr_ccu.enable=1
+vendor.debug.ae_mgr_ccu.enable=1
 
 # Media: as on the Motorola mt6765 devices, whose C2 HAL this is
 debug.stagefright.c2inputsurface=-1

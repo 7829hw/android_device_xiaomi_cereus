@@ -378,6 +378,16 @@ vendor/lib64/vendor.mediatek.hardware.camera.postproc@1.0.so|a8313a77035ab0382fc
 vendor/lib64/vendor.mediatek.hardware.camera.security@1.0.so|cff974ba3a7e02f4253d71b4175a67226e1c523d
 vendor/lib64/vendor.mediatek.hardware.gpu@1.0.so|0cbbf054f6476f8b6ee5a84da57dc388ce4b207a
 
+# Camera - CCU: the Realme R firmware its lib3a.ccudrv loads, and the cereus P
+# main and front sensor modules under the 4.19 driver names (the CCU drives only
+# the i2c2 and i2c4 sensors, so the depth sensor keeps AE on the CPU)
+vendor/bin/lib3a.ccu.dm|9ef327f821761ef9d20a970511097ac78677657e
+vendor/bin/lib3a.ccu.pm|2c42ac075c7dbb12b69a8c03cad3fde95e1cdb92
+vendor/bin/libccu_cereus_ov12a10_ofilm_mipi_raw.dm|76addfd39fb8709e5f28b474808419347a148c6d
+vendor/bin/libccu_cereus_ov12a10_ofilm_mipi_raw.pm|c4374760597b63c9565f261130581d1ced41c159
+vendor/bin/libccu_cactus_s5k5e8yx_ofilm_mipi_raw.dm|6bfb21ffe9becd243ee28ac3bb36b1fa8f396ec2
+vendor/bin/libccu_cactus_s5k5e8yx_ofilm_mipi_raw.pm|193e496477af5ed37e0ff9a9c2c34145784012fe
+
 # Camera - cereus P sensor tuning, kept for the sensor bring-up; the aux sensor takes its 4.19 driver name
 vendor/lib64/cactus_s5k5e8yx_ofilm_mipi_raw_IdxMgr.so
 vendor/lib64/cactus_s5k5e8yx_ofilm_mipi_raw_tuning.so
