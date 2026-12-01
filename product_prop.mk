@@ -35,11 +35,6 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.am.reschedule_service=true \
     ro.sys.fw.bg_apps_limit=24 
 
-# OMX
-PRODUCT_PRODUCT_PROPERTIES  += \
-   debug.stagefright.omx_default_rank.sw-audio=1 \
-   debug.stagefright.omx_default_rank=0
-
 # Performance
 PRODUCT_PRODUCT_PROPERTIES  += \
     ro.mtk_perf_simple_start_win=1 \

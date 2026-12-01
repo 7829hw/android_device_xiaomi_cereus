@@ -388,16 +388,9 @@ vendor/lib64/cereus_s5k5e8yx_ofilm_mipi_raw_tuning.so
 vendor/lib64/cereus_s5k5e8yxaux_ofilm_mipi_raw_IdxMgr.so:vendor/lib64/cereus_s5k5e8yxaux_mipi_raw_IdxMgr.so;FIX_SONAME
 vendor/lib64/cereus_s5k5e8yxaux_ofilm_mipi_raw_tuning.so:vendor/lib64/cereus_s5k5e8yxaux_mipi_raw_tuning.so;FIX_SONAME
 
-# Multimedia - cereus P JPEG and helper libraries for the P mms and OMX blobs; the P mms@1.5 (64-bit)
-# keeps its own JpgEncHal, whose object layout differs from the Realme libJpgEncPipe
-vendor/lib/libJpgDecPipe.so
-vendor/lib/libJpgEncPipe.so
-vendor/lib/libSwJpgCodec.so
-vendor/lib/libjpeg-alpha-oal_vendor.so
-vendor/lib/libjpeg-alpha_vendor.so
-vendor/lib/libmhalImageCodec.so
+# Multimedia - cereus P DRVB and 64-bit JPEG codec libraries; the Realme camera
+# libJpgEncPipe and the Motorola mms@1.6 copy (libJpgEncPipe_mms) link them
 vendor/lib/libmtk_drvb.so
-vendor/lib64/libJpgEncPipe.so:vendor/lib64/libJpgEncPipe_p.so;FIX_SONAME
 vendor/lib64/libjpeg-alpha-oal_vendor.so
 vendor/lib64/libjpeg-alpha_vendor.so
 vendor/lib64/libmtk_drvb.so
@@ -560,12 +553,6 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.9.so|1722be8daae0f201bef1f7f127a89ecb
 vendor/firmware/rgx.fw|415f28d3597302d9777851937c2bbb8d873ecb30
 vendor/firmware/rgx.sh|59f7bb88bd036253aae1a6780c83da2a23dad8bb
 
-# Graphics - cereus P libdpframework, kept for the P codec and mms blobs
-vendor/lib/libdpframework.so:vendor/lib/libdpframework_p.so;FIX_SONAME
-vendor/lib64/libdpframework.so:vendor/lib64/libdpframework_p.so;FIX_SONAME
-vendor/lib/libpq_prot.so:vendor/lib/libpq_prot_p.so;FIX_SONAME
-vendor/lib64/libpq_prot.so:vendor/lib64/libpq_prot_p.so;FIX_SONAME
-
 # Graphics - Realme R libdpframework/libpq_prot for the R camera libraries,
 # whose C++ object layouts (DpIspStream) differ from the Motorola copies.
 # Stored with soname libdpframework_r/libpq_prot_r and libdpframework_r
@@ -613,54 +600,81 @@ vendor/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta
 # Lights
 vendor/lib64/librgbwlightsensor.so
 
-# Media (OMX / codecs)
-vendor/bin/hw/vendor.mediatek.hardware.mms@1.5-service
+# Video telephony - cereus P (vtservice_hidl and its HAL; not part of the codec switch)
 vendor/bin/hw/vtservice_hidl
 vendor/etc/init/init.vtservice_hidl.rc
-vendor/etc/init/vendor.mediatek.hardware.mms@1.5-service.rc
 vendor/lib/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
-vendor/lib/libHEVCdec_sa.ca7.android.so
-vendor/lib/libMtkOmxAdpcmDec.so
-vendor/lib/libMtkOmxAlacDec.so
-vendor/lib/libMtkOmxApeDec.so
-vendor/lib/libMtkOmxCore.so
-vendor/lib/libMtkOmxGsmDec.so
-vendor/lib/libMtkOmxMp3Dec.so
-vendor/lib/libMtkOmxVdecEx.so
-vendor/lib/libMtkOmxVenc.so
-vendor/lib/libh264dec_customize.so
-vendor/lib/libh264dec_sa.ca7.so
-vendor/lib/libh264dec_sd.ca7.so
-vendor/lib/libh264dec_se.ca7.so
-vendor/lib/libh264enc_sa.ca7.so
-vendor/lib/libhevce_sb.ca7.android.so
-vendor/lib/libmp4enc_sa.ca7.so
-vendor/lib/libstagefrighthw.so
-vendor/lib/libvc1dec_sa.ca7.so
-vendor/lib/libvcodec_oal.so
-vendor/lib/libvcodec_utility.so
-vendor/lib/libvcodecdrv.so
-vendor/lib/libvp8dec_sa.ca7.so
-vendor/lib/libvp9dec_sa.ca7.so
-vendor/lib/vendor.mediatek.hardware.mtkcodecservice@1.1.so
 vendor/lib/vendor.mediatek.hardware.videotelephony@1.0.so
-vendor/lib64/hw/vendor.mediatek.hardware.mms@1.5-impl.so
-vendor/lib64/hw/vendor.mediatek.hardware.mtkcodecservice@1.1-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
-vendor/lib64/libBnMtkCodec.so
-vendor/lib64/libMtkOmxCore.so
-vendor/lib64/libhevce_sb.ca7.android.so
-vendor/lib64/libstagefrighthw.so
-vendor/lib64/libvcodec_oal.so
-vendor/lib64/libvcodec_utility.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.0.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.1.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.2.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.3.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.4.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
-vendor/lib64/vendor.mediatek.hardware.mtkcodecservice@1.1.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
+
+# Media (C2) - Motorola mt6765-common C2 HAL (32-bit, as there), originally from
+# iku A25 SP1A.210812.016 mp1V15240; taken already fixed up
+# from TheMuppets/proprietary_vendor_motorola_mt6765-common lineage-24.0 (c39e37e). The codecs use the R libdpframework.
+system/lib/libstagefright_bufferqueue_helper.so:vendor/lib/libstagefright_bufferqueue_helper-v31.so;FIX_SONAME|d00767561323bbc33686b4bb6d9bbf4a2334d04c|11c8de03952642267132c729f1a7b56811bc5593
+system/lib/libui.so:vendor/lib/libui-v31.so;FIX_SONAME|0174d20f806d6094c89427fb3b369916354f9fc5|2fcce063b6299705092d00df3d86827e86123572
+vendor/bin/hw/android.hardware.media.c2@1.2-mediatek|c1341525d7238bfb5c811703e5f44f82bb32c998
+vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc|e09ad9455fc75875f6ccef32572bfc0894c98ab5
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy|2f5377909dbdab645c9e4fe0b52c4c5c823256a1
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy|7e75df111158f52a57e53afed252bd21ac1468d6
+vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml|622d0480a3af7a162e37c56e0770213d8027000d
+vendor/lib/libcodec2_hidl_plugin.so:vendor/lib/libcodec2_hidl_plugin-v31.so;FIX_SONAME|39caa6eb6243f7eb040556c1927d4dd5be9e81b7|ba5c3e624d36b30c170c196b34fe4c7f238995ed
+vendor/lib/libcodec2_hidl@1.0.so:vendor/lib/libcodec2_hidl@1.0-v31.so;FIX_SONAME|2969059c4ee1335ec0753c67fd2c1445fe457ac7|fd2131c7d73fa103c9caf74923c7e3a85173dd98
+vendor/lib/libcodec2_hidl@1.1.so:vendor/lib/libcodec2_hidl@1.1-v31.so;FIX_SONAME|fa95e8b0d154f83b134a00517bc5f0d052e6c463|d47861cf3399f6f627c67c28f4cb8624684a7ac6
+vendor/lib/libcodec2_hidl@1.2.so:vendor/lib/libcodec2_hidl@1.2-v31.so;FIX_SONAME|f23a6345d52f6f3a5193294701c07d61449b8e3b|11c2e5c4ada037c8cfec895d265f0536fc64a5dc
+vendor/lib/libcodec2_mtk_c2store.so|734155c59c1cbc2d5a3a33b9f8d00683774775d5
+vendor/lib/libcodec2_mtk_vdec.so|51cef59447d404590684738aca4177582edfe24c
+vendor/lib/libcodec2_mtk_venc.so|eeac6b8b11607399bc3e12660621063b12fa89f4
+vendor/lib/libcodec2_soft_common.so:vendor/lib/libcodec2_soft_common-v31.so;FIX_SONAME|d66da76a5e882bdcd51c8a4f3ae56f241034dfe7|c9caab5e3140585a7b4896217e40b6e37d73b3bc
+vendor/lib/libcodec2_soft_mtk_mp3dec.so|f2385ba88b0921d840f151f426896a188606f824
+vendor/lib/libcodec2_vndk.so:vendor/lib/libcodec2_vndk-v31.so;FIX_SONAME|8a250439161f4d19bed555836528aab87bfa1be0|76b28f47f9d4dfae7131e7ca552a1fe3f40aa4c5
+vendor/lib/libcodec2_vpp_qt_plugin.so|88eb00d96cd8220993b99a9939b368eeba9b27f0
+vendor/lib/libcodec2_vpp_rs_plugin.so|e573f6804b2810fba77633ab2e669ac0b1772329
+vendor/lib/libformatter.so:vendor/lib/libformatter_mtk.so;FIX_SONAME|63216b142b817ad6f27e1aed1a9cb1d15fc44402|80ed69103f4de533b204706e7da2d71e4be90c47
+vendor/lib/libmp3dec_mtk.so|cf873a09213696ae6b12866bcf0bc3282c14fd26
+vendor/lib/libsfplugin_ccodec_utils.so:vendor/lib/libsfplugin_ccodec_utils-v31.so;FIX_SONAME|b72e40b715d884e0545036b3818ba0668cb56367|879cc2c8de829028055acf9dafb6c3b3b82f8a36
+
+# Media (configs) - Motorola mt6765-common; media_codecs_c2.xml lists the c2.mtk
+# codecs next to the c2.android ones; from TheMuppets/proprietary_vendor_motorola_mt6765-common lineage-24.0 (c39e37e)
+vendor/etc/media_codecs_c2.xml|64e64951606b42d0d5da29b86721d8c02ad32585
+vendor/etc/media_codecs_performance.xml|c506b2b880930c5ffd0a8bcfff816187007211ac
+vendor/etc/mtk_platform_codecs_config.xml|5a85c3c3f6bf7ff744c79a3b3c7da36f1af66984
+
+# Media (VPU) - Motorola mt6765-common video codec driver and cores, originally from
+# iku A25 SP1A.210812.016 mp1V15240; from TheMuppets/proprietary_vendor_motorola_mt6765-common lineage-24.0 (c39e37e).
+# libthha (TEE client) and libmtk_drvb (same exports) stay the P copies
+vendor/lib/libh264dec_customize.so|e85ef1978db37d370d0b7f3f497d8f09eb8d0578
+vendor/lib/libh264dec_sa.ca7.so;DISABLE_CHECKELF|81c944c3d830ddf0d2d002b3ce4eadd34556a5af
+vendor/lib/libh264dec_sd.ca7.so;DISABLE_CHECKELF|a84beb3d6ed6c06c1be1490bd4618a613b0e290b
+vendor/lib/libh264dec_se.ca7.so;DISABLE_CHECKELF|a7c92c80a2c247d1ad9943164a1e43966f6c6303
+vendor/lib/libh264enc_sa.ca7.so;DISABLE_CHECKELF|b0d84268ac514f7a6acee48915eb907cf2b3d6c0
+vendor/lib/libHEVCdec_sa.ca7.android.so;DISABLE_CHECKELF|b2ff7a679d1adea1e453d40a27ceede03efcbec4
+vendor/lib/libhevce_sb.ca7.android.so;DISABLE_CHECKELF|3448542ca4ce04a8c1146a69dce4d7aa465de917
+vendor/lib/libmp4enc_sa.ca7.so;DISABLE_CHECKELF|ee1698c82673b7639aa6f975a7a1e72d2907b1fd
+vendor/lib/libvcodec_oal.so;DISABLE_CHECKELF|ca61fa2c20c1e2d2a2a76fd5dce5f0e994ab0f75
+vendor/lib/libvcodec_utility.so|c8ed70ddf4b225878fd3df5482ea0147ec5be164
+vendor/lib/libvcodecdrv.so|5aa33e16cb2953eafc61a0fbd1a9fdbb3e824444
+vendor/lib/libvp8dec_sa.ca7.so;DISABLE_CHECKELF|0283ee50aabc1230f55188cfa0ef8ed47e7f89f8
+vendor/lib/libvp9dec_sa.ca7.so;DISABLE_CHECKELF|1e87f15a15ec1e6c777bccbef5a714db15ceabd5
+vendor/lib64/libvcodec_oal.so;DISABLE_CHECKELF|da1998afa24673382dfe93dbce139d332f6fc1d2
+vendor/lib64/libvcodec_utility.so|9b9c1fd9e864c1b7a93fa10e16ab8329daa10d90
+vendor/lib64/libvcodecdrv_header_stub.so|ff059fd6537fe1bc27de361953d08d905a5896c2
+
+# Media (MMS) - Motorola mt6765-common mms@1.6 (64-bit only, as there);
+# from TheMuppets/proprietary_vendor_motorola_mt6765-common lineage-24.0 (c39e37e).
+# Its impl allocates the Motorola JpgEncHal (0x1c0 bytes) and gets the Motorola
+# libJpgEncPipe as libJpgEncPipe_mms; the Realme camera keeps libJpgEncPipe
+vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service|88e9821165588ec7cb0f789341ca1103a07e21d9
+vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc|dfbf35e6962c6e11eab3af859e23dbc2ee28a4e4
+vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so|b7ca9a4546f1fa22d484646f91a5d7e8e564b0d1|4bbbbc0e485330d3e2e922a7cc907c10a23a8ba5
+vendor/lib64/libJpgEncPipe.so:vendor/lib64/libJpgEncPipe_mms.so;FIX_SONAME|919700daa5b2d43e6bce63d22d89ef9202902ea4|7c0db658b8ae3ac4e5a09eafa7f5fccd22a18fb2
+vendor/lib64/vendor.mediatek.hardware.mms@1.0.so|bd4155f33f1429ae11993dbae0dd92d8140caefd
+vendor/lib64/vendor.mediatek.hardware.mms@1.1.so|5d9668f7c0456bcf0411a4415e29adf546f7268f
+vendor/lib64/vendor.mediatek.hardware.mms@1.2.so|4ee8d343e9c51e225ff8e48b18f92b9334b0adab
+vendor/lib64/vendor.mediatek.hardware.mms@1.3.so|0f0f8f3923d4c6e9a2e2b0d01fec0c5a8a6d3026
+vendor/lib64/vendor.mediatek.hardware.mms@1.4.so|485c2225112a8684966e09a6f0b9644dfbe9ebb9
+vendor/lib64/vendor.mediatek.hardware.mms@1.5.so|43c20c5f031b00c87534892b90474e035f1daa0f
+vendor/lib64/vendor.mediatek.hardware.mms@1.6.so|59cf70ab5a839c0fb02f31e964ce06c63c7284fb
 
 # NVRAM
 vendor/bin/fuelgauged_nvram

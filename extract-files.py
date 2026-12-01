@@ -34,12 +34,9 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         # host_init_verifier rejects interfaces it has no HIDL definition for
         .regex_replace(r'(?m)^\s*interface vendor\.mediatek\..*\n', ''),
-    (
-        'vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc',
-        'vendor/etc/init/vendor.mediatek.hardware.mms@1.5-service.rc',
-    ): blob_fixup()
-        # Without interface lines these lazy HALs can no longer be started
-        # on demand, so start them with their class instead
+    'vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc': blob_fixup()
+        # Without interface lines this lazy HAL can no longer be started
+        # on demand, so start it with its class instead
         .regex_replace(r'(?m)^\s*(interface vendor\.mediatek\.|disabled|oneshot).*\n', '')
         .regex_replace(r'([^\n])\Z', '\\1\n'),
     'vendor/bin/mnld': blob_fixup()
@@ -105,34 +102,16 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         # The R camera stack needs the R libdpframework (DpIspStream layout)
         .replace_needed('libdpframework.so', 'libdpframework_r.so'),
-    (
-        'vendor/lib/libdpframework_p.so',
-        'vendor/lib64/libdpframework_p.so',
-    ): blob_fixup()
-        # The P MDP framework allocates the P libpq_prot objects
-        .replace_needed('libpq_prot.so', 'libpq_prot_p.so'),
     'vendor/lib64/libmtkcam_featurepolicy.so': blob_fixup()
         # The Realme HAL asks the Oplus ORMS client for scene hints and
         # null-checks it; drop the odm libraries for a stub that returns null
         .remove_needed('libormshalclient.so')
         .remove_needed('vendor.oplus.hardware.orms@1.0.so')
         .add_needed('libshim_orms.so'),
-    (
-        'vendor/lib/libJpgDecPipe.so',
-        'vendor/lib/libMtkOmxVdecEx.so',
-        'vendor/lib/libMtkOmxVenc.so',
-        'vendor/lib/libmhalImageCodec.so',
-    ): blob_fixup()
-        # The Motorola (S) libdpframework that the graphics set needs has a
-        # different DpIspStream/DpAsyncBlitStream ABI; keep every P user on
-        # the P copy so a process never mixes the two (the Realme camera
-        # HAL uses the Motorola copy)
-        .replace_needed('libdpframework.so', 'libdpframework_p.so'),
-    'vendor/lib64/hw/vendor.mediatek.hardware.mms@1.5-impl.so': blob_fixup()
-        .replace_needed('libdpframework.so', 'libdpframework_p.so')
-        # It allocates the P JpgEncHal (0x1b0 bytes); the Realme
-        # libJpgEncPipe that the camera HAL needs has a larger object
-        .replace_needed('libJpgEncPipe.so', 'libJpgEncPipe_p.so'),
+    'vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so': blob_fixup()
+        # It allocates the Motorola JpgEncHal (0x1c0 bytes); the Realme
+        # libJpgEncPipe that the camera HAL needs has a different object
+        .replace_needed('libJpgEncPipe.so', 'libJpgEncPipe_mms.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

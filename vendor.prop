@@ -394,3 +394,7 @@ vendor.usb.controller=musb-hdrc
 # Camera: the 4.19 /dev/ccu lacks three ioctls the Realme R lib3a.ccudrv uses and
 # no libccu firmware is shipped, so keep AE on the CPU
 vendor.debug.ae_mgr_ccu.enable=0
+
+# Media: as on the Motorola mt6765 devices, whose C2 HAL this is
+debug.stagefright.c2inputsurface=-1
+media.c2.dmabuf.padding=3072
