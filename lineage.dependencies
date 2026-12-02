@@ -2,7 +2,7 @@
   {
     "remote": "github",
     "repository": "7829hw/android_kernel_xiaomi_mt6765",
-    "target_path": "kernel/xiaomi/mt6765",
+    "target_path": "kernel/xiaomi/mt6765-4.19",
     "branch": "lineage-24.0"
   },
   {
