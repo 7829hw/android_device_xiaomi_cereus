@@ -67,6 +67,9 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 # Graphics
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
 
+# Zygote: 64-bit only (see device.mk)
+ZYGOTE_FORCE_64 := true
+
 # Kernel
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_KERNEL_BASE := 0x40078000
