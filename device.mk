@@ -45,6 +45,12 @@ PRODUCT_COPY_FILES += \
 # the build cannot tell from the 4.19 version number.
 PRODUCT_ENABLE_UFFD_GC := true
 
+# Settings opens a new activity for every menu entry. Compile it fully
+# ahead of time, as Lineage does for SystemUI and the launcher, instead
+# of leaving it at verify until background dexopt runs.
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Settings
+
 # IMS VT: vtservice (system_ext) needs these from the platform
 PRODUCT_PACKAGES += \
     libaudioclient_shim \
