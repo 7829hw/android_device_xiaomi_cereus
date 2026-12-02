@@ -1,7 +1,7 @@
 [
   {
     "remote": "github",
-    "repository": "7829hw/android_kernel_xiaomi_mt6765",
+    "repository": "7829hw/android_kernel_xiaomi_mt6765-4.9",
     "target_path": "kernel/xiaomi/mt6765",
     "branch": "lineage-24.0"
   },
@@ -9,7 +9,7 @@
     "remote": "github",
     "repository": "7829hw/proprietary_vendor_xiaomi_cereus",
     "target_path": "vendor/xiaomi/cereus",
-    "branch": "lineage-24.0"
+    "branch": "lineage-24.0-4.9"
   },
   {
     "remote": "github",
