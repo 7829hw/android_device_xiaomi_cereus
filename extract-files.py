@@ -47,15 +47,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libutils.so'),
     (
         'vendor/bin/dconfig',
-        'vendor/lib/libpowerhal.so',
         'vendor/lib64/libpowerhal.so',
     ): blob_fixup()
         # The blobs reserve the Android 9 sizeof(XMLDocument) on the stack
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
-    (
-        'vendor/lib/hw/vendor.mediatek.hardware.pq@2.3-impl.so',
-        'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.3-impl.so',
-    ): blob_fixup()
+    'vendor/lib64/hw/vendor.mediatek.hardware.pq@2.3-impl.so': blob_fixup()
         # Thread::run() on an object no sp<> owns yet aborts in new libutils
         .replace_needed('libutils.so', 'libutils-v32.so'),
     'vendor/lib64/libcam.utils.sensorprovider.so': blob_fixup()
@@ -69,30 +65,22 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libshim_base.so'),
     'vendor/etc/init/lbs_hidl_service.rc': blob_fixup()
         .regex_replace('\r\n', '\n'),
-    (
-        'vendor/lib/libudf.so',
-        'vendor/lib64/libudf.so',
-    ): blob_fixup()
+    'vendor/lib64/libudf.so': blob_fixup()
         .replace_needed('libunwindstack.so', 'libunwindstack-v29.so'),
     (
         'vendor/lib/libaudioprimarydevicehalifclient.so',
-        'vendor/lib/libspeechparser_vendor.so',
         'vendor/lib64/libaudioprimarydevicehalifclient.so',
         'vendor/lib64/libspeechparser_vendor.so',
     ): blob_fixup()
         .replace_needed('libmedia_helper.so', 'libmedia_helper-v29.so'),
     (
         'vendor/lib/hw/audio.primary.mt6765.so',
-        'vendor/lib/hw/sound_trigger.primary.mt6765.so',
         'vendor/lib64/hw/audio.primary.mt6765.so',
         'vendor/lib64/hw/sound_trigger.primary.mt6765.so',
     ): blob_fixup()
         .replace_needed('libmedia_helper.so', 'libmedia_helper-v29.so')
         .remove_needed('android.hardware.bluetooth.a2dp@1.0.so'),
-    (
-        'vendor/lib/libmtkcam_stdutils.so',
-        'vendor/lib64/libmtkcam_stdutils.so',
-    ): blob_fixup()
+    'vendor/lib64/libmtkcam_stdutils.so': blob_fixup()
         .add_needed('libshim_propertymap.so'),
 }  # fmt: skip
 
