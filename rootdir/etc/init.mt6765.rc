@@ -157,6 +157,10 @@ on post-fs
 on post-fs-data
     write /proc/bootprof "INIT:post-fs-data"
 
+    # Halve the PELT half-life (32 ms -> 16 ms) so schedutil requests
+    # rise fast enough for the SSPM DVFS period
+    write /proc/sys/kernel/sched_pelt_multiplier 2
+
     # Audio HAL
     mkdir /data/vendor/audiohal 0771 system audio
 
@@ -849,6 +853,12 @@ on property:sys.boot_completed=1
     # switch to schedutil
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "schedutil"
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor "schedutil"
+
+    # uclamp tuning
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/system-background/cpu.uclamp.max 40
+    write /dev/cpuctl/background/cpu.uclamp.max 50
 
     # Start the libperfmgr power HAL
     setprop vendor.powerhal.init 1

@@ -35,7 +35,7 @@
     {
       "Name": "TAUclampMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
-      "Values": ["100", "10", "0"],
+      "Values": ["100", "60", "10", "0"],
       "ResetOnInit": true
     },
     {
@@ -110,7 +110,7 @@
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "1484000"
+      "Value": "2001000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -122,7 +122,7 @@
       "PowerHint": "INTERACTION",
       "Node": "TAUclampMin",
       "Duration": 0,
-      "Value": "10"
+      "Value": "60"
     },
     {
       "PowerHint": "LAUNCH",
