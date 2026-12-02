@@ -332,9 +332,7 @@ PRODUCT_COPY_FILES += \
 # RROs
 PRODUCT_PACKAGES += \
     RoundedCornerFW \
-    RoundedCornerSysUI \
-    BatteryHealthOverlay \
-    FpsInfoOverlay
+    RoundedCornerSysUI
 
 # Shims
 PRODUCT_PACKAGES += \
