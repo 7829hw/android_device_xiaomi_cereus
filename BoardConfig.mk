@@ -84,8 +84,8 @@ TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6765-4.19
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_CUSTOM_DTBIMG_MK := $(DEVICE_PATH)/dtbimage.mk
 TARGET_KERNEL_CONFIG := \
-    motorola/base_defconfig \
-    motorola/cereus.config
+    mt6765_defconfig \
+    xiaomi/cereus.config
 
 BOARD_MKBOOTIMG_ARGS += --base $(BOARD_KERNEL_BASE)
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE)
